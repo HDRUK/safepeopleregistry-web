@@ -89,6 +89,10 @@ const ROUTES: Routes = {
     path: "/data-custodian/profile/configuration",
     permissions: [UserGroup.CUSTODIANS],
   },
+  profileCustodianDataAccessRequests: {
+    path: "/data-custodian/profile/data-access-requests",
+    permissions: [UserGroup.CUSTODIANS],
+  },
   profileCustodianConfigurationWebhooks: {
     path: "/data-custodian/profile/configuration/webhooks",
     permissions: [UserGroup.CUSTODIANS],
