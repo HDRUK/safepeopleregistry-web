@@ -51,6 +51,7 @@ export default function UserBulkInvite({
           fileTypesText='File type: CSV file with 3 columns labelled "firstname", "lastname", and "email". You can add an optional 4th column labelled "end_date" (YYYY-MM-DD or DD/MM/YYYY) for users whose end date you know; their affiliation will end automatically on that date.'
           includeStatus={false}
           fileButtonText="Bulk upload users"
+          fileButtonVariant="contained"
           isSizeInvalid={isSizeInvalid}
           isTypeInvalid={isTypeInvalid}
           isScanning={isScanning}

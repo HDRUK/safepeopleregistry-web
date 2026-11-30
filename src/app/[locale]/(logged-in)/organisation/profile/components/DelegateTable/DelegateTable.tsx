@@ -122,7 +122,7 @@ const DelegateTable = ({
         />
       </PageSection>
       <PageSection>
-        <Button variant="outlined" onClick={() => setOpenInviteModal(true)}>
+        <Button variant="contained" onClick={() => setOpenInviteModal(true)}>
           {tProfile("inviteAnotherDelegate")}
         </Button>
         <FormModal
