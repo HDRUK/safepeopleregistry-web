@@ -1,3 +1,5 @@
+const STICKY_COLUMN_OFFSET = 16;
+
 const dndDragRotate = {
   animation: "spin 0.2s linear",
   "@keyframes spin": {
@@ -15,8 +17,8 @@ const statusTooltipSlotProps = {
 const stickyColumn = {
   overscrollBehavior: "contain",
   position: { lg: "sticky" },
-  top: { lg: 16 },
-  maxHeight: { lg: "calc(100vh - 32px)" },
+  top: { lg: STICKY_COLUMN_OFFSET },
+  maxHeight: { lg: `calc(100vh - ${STICKY_COLUMN_OFFSET * 2}px)` },
   overflowY: { lg: "auto" },
 };
 
