@@ -179,11 +179,19 @@ const checkMandatoryCustodianTrainingTestingChecksFailViewLessViewAll = () => {
     cy.get("#comment").should("be.visible").click().clear().type(comment);
     cy.contains("button", "Confirm fail").should("be.visible").click();
     cy.waitForLoadingToFinish();
-    card().contains(comment).should("be.visible");
+    card().contains(comment).scrollIntoView().should("be.visible");
   });
 
-  card().contains("button", "View All").should("be.visible").click();
-  card().contains("button", "View Less").should("be.visible").click();
+  card()
+    .contains("button", "View All")
+    .scrollIntoView()
+    .should("be.visible")
+    .click();
+  card()
+    .contains("button", "View Less")
+    .scrollIntoView()
+    .should("be.visible")
+    .click();
 };
 
 export {
