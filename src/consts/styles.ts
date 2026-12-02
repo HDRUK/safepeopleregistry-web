@@ -12,4 +12,12 @@ const statusTooltipSlotProps = {
   arrow: { sx: { color: "neutralGrey.contrastText" } },
 };
 
-export { dndDragRotate, statusTooltipSlotProps };
+const stickyColumn = {
+  overscrollBehavior: "contain",
+  position: { lg: "sticky" },
+  top: { lg: 16 },
+  maxHeight: { lg: "calc(100vh - 32px)" },
+  overflowY: { lg: "auto" },
+};
+
+export { dndDragRotate, statusTooltipSlotProps, stickyColumn };

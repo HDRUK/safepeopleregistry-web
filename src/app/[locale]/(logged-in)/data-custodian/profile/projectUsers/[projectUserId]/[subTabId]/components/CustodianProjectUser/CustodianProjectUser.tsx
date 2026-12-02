@@ -129,7 +129,10 @@ function CustodianProjectUser({
                 <SubTabsContents registryId={registry.id} subTabId={subTabId} />
               </PageBody>
             </PageColumnBody>
-            <PageColumnDetails size={{ lg: 4 }}>
+            <PageColumnDetails
+              size={{ lg: 4 }}
+              sticky
+              stickyLabel={t("validationPanelLabel")}>
               <StatusPanel variant={ActionValidationVariants.ProjectUser} />
               <ActionValidationPanel
                 variant={ActionValidationVariants.ProjectUser}
