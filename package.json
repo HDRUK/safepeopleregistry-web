@@ -89,7 +89,7 @@
     "@semantic-release/github": "11.0.1",
     "@semantic-release/npm": "^13.1.5",
     "@semantic-release/release-notes-generator": "^14.0.1",
-    "@storybook/nextjs": "^10.1.9",
+    "@storybook/nextjs": "^11.0.0",
     "@storybook/react": "^10.1.9",
     "@testing-library/jest-dom": "^6.4.2",
     "@testing-library/react": "^16.0.0",
