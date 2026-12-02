@@ -7,11 +7,13 @@ import { Link } from "@/i18n/routing";
 interface SubTabsProps extends TabsProps {
   current: string | null;
   tabs: Option[];
+  preserveScroll?: boolean;
 }
 
 export default function SubTabs({
   tabs,
   current,
+  preserveScroll = false,
   sx,
   ...restProps
 }: SubTabsProps) {
@@ -32,7 +34,7 @@ export default function SubTabs({
           iconPosition="start"
           sx={{ fontWeight: 400, fontSize: "14px", mb: 2 }}
           key={label}
-          {...(href ? { href, component: Link } : {})}
+          {...(href ? { href, component: Link, scroll: !preserveScroll } : {})}
         />
       ))}
     </Tabs>

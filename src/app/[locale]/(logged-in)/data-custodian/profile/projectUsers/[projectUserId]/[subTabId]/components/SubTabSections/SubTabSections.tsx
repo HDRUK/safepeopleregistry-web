@@ -79,5 +79,5 @@ export default function SubTabsSections({
     },
   ];
 
-  return <SubTabs current={subTabId} tabs={subTabs} />;
+  return <SubTabs current={subTabId} tabs={subTabs} preserveScroll />;
 }
