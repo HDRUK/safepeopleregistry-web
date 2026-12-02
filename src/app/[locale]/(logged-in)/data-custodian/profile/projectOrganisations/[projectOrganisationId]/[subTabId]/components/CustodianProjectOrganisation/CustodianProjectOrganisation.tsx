@@ -117,7 +117,10 @@ function CustodianProjectOrganisation({
               />
               <SubTabsContents subTabId={subTabId} />
             </PageColumnBody>
-            <PageColumnDetails size={{ lg: 4 }}>
+            <PageColumnDetails
+              size={{ lg: 4 }}
+              sticky
+              stickyLabel={t("validationPanelLabel")}>
               <StatusList
                 organisationStatus={state?.state.slug || Status.NONE}
               />

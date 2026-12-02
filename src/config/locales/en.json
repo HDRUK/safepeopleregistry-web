@@ -343,13 +343,15 @@
       "projects": "Projects",
       "affiliations": "Affiliations",
       "custodianOrgInfo": "Automated Flags",
-      "backToUsers": "Back to users"
+      "backToUsers": "Back to users",
+      "validationPanelLabel": "Validation status and manual checks"
     },
     "Project": {
       "backToProjects": "Back to projects"
     },
     "Organisation": {
-      "backToOrganisations": "Back to organisations"
+      "backToOrganisations": "Back to organisations",
+      "validationPanelLabel": "Validation status and manual checks"
     },
     "Integrations": {
       "okButton": "OK",
