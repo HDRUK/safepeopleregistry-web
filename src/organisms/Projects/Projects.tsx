@@ -8,6 +8,7 @@ import { useMemo } from "react";
 import { useFeatures } from "../../components/FeatureProvider";
 import { StoreState, useStore } from "../../data/store";
 import useColumns from "../../hooks/useColumns";
+import useIsCustodianViewOnly from "../../hooks/useIsCustodianViewOnly";
 import PageSection from "../../modules/PageSection";
 import ProjectsFilters from "../../modules/ProjectsFilters";
 import ProjectsTable from "../../modules/ProjectsTable";
@@ -60,6 +61,7 @@ export default function Projects({
   const store = useStore();
   const entity = variantConfig[variant]?.getEntity(store);
   const defaultEntityId = entityId || entity?.id;
+  const isViewOnly = useIsCustodianViewOnly();
 
   const {
     data: projectsData,
@@ -97,7 +99,9 @@ export default function Projects({
       return t("noSearchResultsProjects", { search: searchedTitle });
     }
     if (isFiltered) return t("noFilterResultsProjects");
-    if (variant === EntityType.CUSTODIAN) return t("noProjectsCustodian");
+    if (variant === EntityType.CUSTODIAN && !isViewOnly) {
+      return t("noProjectsCustodian");
+    }
 
     return t("noProjects");
   };

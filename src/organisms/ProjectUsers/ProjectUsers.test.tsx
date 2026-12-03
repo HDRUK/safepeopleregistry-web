@@ -149,5 +149,15 @@ describe("ProjectUsers", () => {
 
       expect(screen.queryByText(/Add a new member/)).not.toBeInTheDocument();
     });
+
+    it("does not tell a view-only custodian to add a member when the project has no users", async () => {
+      mockNoProjectUsers();
+      setupTest({ readOnly: true });
+
+      expect(
+        await screen.findByText(/no users associated with this project/)
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/add a new member/i)).not.toBeInTheDocument();
+    });
   });
 });

@@ -249,6 +249,8 @@ export default function ProjectUsers({
   const searchedName = String(queryParams["name[]"] ?? "").trim();
   const isFilteredByStatus = !!queryParams.filter;
 
+  const addMemberHint = readOnly ? "" : ` ${t("addNewMemberHint")}`;
+
   const getNoResultsMessage = () => {
     if (!projectId) return t("noResultsMessage");
     if (searchedName && isFilteredByStatus) {
@@ -257,11 +259,11 @@ export default function ProjectUsers({
       });
     }
     if (searchedName) {
-      return t("noSearchResultsMessageProject", { search: searchedName });
+      return `${t("noSearchResultsMessageProject", { search: searchedName })}${addMemberHint}`;
     }
     if (isFilteredByStatus) return t("noFilterResultsMessageProject");
 
-    return t("noResultsMessageProject");
+    return `${t("noResultsMessageProject")}${addMemberHint}`;
   };
 
   const statusFilters = useMemo(

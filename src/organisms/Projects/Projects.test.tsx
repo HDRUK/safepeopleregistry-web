@@ -1,3 +1,4 @@
+import useIsCustodianViewOnly from "@/hooks/useIsCustodianViewOnly";
 import { EntityType } from "@/types/api";
 import { mock200Json, mockPagedResults } from "jest.utils";
 import {
@@ -8,6 +9,8 @@ import {
   waitFor,
 } from "../../utils/testUtils";
 import Projects from ".";
+
+jest.mock("@/hooks/useIsCustodianViewOnly");
 
 const renderProjects = ({ variant }: { variant: EntityType }) =>
   render(<Projects variant={variant} />);
@@ -72,6 +75,19 @@ describe("Custodian Projects", () => {
       expect(
         await screen.findByText(/there are no projects yet/)
       ).toBeInTheDocument();
+    });
+
+    it("does not tell a view-only custodian to add a project when there are no projects", async () => {
+      (useIsCustodianViewOnly as jest.Mock).mockReturnValue(true);
+      mockNoProjects();
+      renderProjects({ variant: EntityType.CUSTODIAN });
+
+      expect(
+        await screen.findByText(/no projects to show yet/)
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/Add new project/)).not.toBeInTheDocument();
+
+      (useIsCustodianViewOnly as jest.Mock).mockReturnValue(false);
     });
 
     it("shows the no search match message when no projects match the search", async () => {
