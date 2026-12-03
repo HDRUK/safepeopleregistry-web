@@ -1,6 +1,7 @@
 import { EntityType } from "@/types/api";
-import { render } from "@/utils/testUtils";
+import { render, userEvent } from "@/utils/testUtils";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { mock200Json, mockPagedResults } from "jest.utils";
 import ProjectUsers from "./ProjectUsers";
 
 jest.mock("@/organisms/ProjectUsersBoard", () => () => (
@@ -19,6 +20,21 @@ const defaultProps = {
 
 const setupTest = (props: { readOnly?: boolean } = {}) => {
   render(<ProjectUsers {...defaultProps} {...props} />);
+};
+
+const mockNoProjectUsers = ({ onlyWhenSearching = false } = {}) => {
+  const defaultFetch = global.fetch.getMockImplementation();
+
+  global.fetch.mockImplementation((url: string, init?: RequestInit) => {
+    const isProjectUsersRequest = url.includes("/projectUsers?");
+    const isNameSearch = /[?&]name/.test(url);
+
+    if (isProjectUsersRequest && (!onlyWhenSearching || isNameSearch)) {
+      return mock200Json(mockPagedResults([]));
+    }
+
+    return defaultFetch(url, init);
+  });
 };
 
 describe("ProjectUsers", () => {
@@ -69,6 +85,53 @@ describe("ProjectUsers", () => {
     expect(rows).toHaveLength(2);
   });
 
+  describe("when there are no results", () => {
+    it("shows how to add a user when the project has no users", async () => {
+      mockNoProjectUsers();
+      setupTest();
+
+      expect(
+        await screen.findByText(/no users associated with this project/)
+      ).toBeInTheDocument();
+    });
+
+    it("shows the no search match message when no users match the search", async () => {
+      mockNoProjectUsers({ onlyWhenSearching: true });
+      setupTest();
+
+      const searchInput = screen.getByRole("textbox");
+      await userEvent.type(searchInput, "Nobody{enter}");
+
+      expect(
+        await screen.findByText(/No users matching "Nobody"/)
+      ).toBeInTheDocument();
+    });
+
+    it("shows the search and filter message when a filtered search has no match", async () => {
+      mockNoProjectUsers({ onlyWhenSearching: true });
+      setupTest();
+
+      const toggleButton = screen.getByText("Switch to list view");
+      fireEvent.click(toggleButton);
+
+      await changeSelectValueByLabelText(
+        /Filter by status/,
+        "Email Verification Required",
+        { component: "ActionList" }
+      );
+      await userEvent.keyboard("{Escape}");
+
+      const searchInput = screen.getByRole("textbox");
+      await userEvent.type(searchInput, "Jane{enter}");
+
+      expect(
+        await screen.findByText(
+          /No users matching "Jane" were found with the selected filters/
+        )
+      ).toBeInTheDocument();
+    });
+  });
+
   describe("when read-only", () => {
     it("shows the list view only, with no kanban toggle", async () => {
       setupTest({ readOnly: true });
@@ -85,6 +148,16 @@ describe("ProjectUsers", () => {
       setupTest({ readOnly: true });
 
       expect(screen.queryByText(/Add a new member/)).not.toBeInTheDocument();
+    });
+
+    it("does not tell a view-only custodian to add a member when the project has no users", async () => {
+      mockNoProjectUsers();
+      setupTest({ readOnly: true });
+
+      expect(
+        await screen.findByText(/no users associated with this project/)
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/add a new member/i)).not.toBeInTheDocument();
     });
   });
 });
