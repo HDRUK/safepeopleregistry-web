@@ -522,7 +522,8 @@
         "infoTitle": "Guidance",
         "info": "Request a SAML single sign-on connection so your staff can sign in with your own Identity Provider (Okta, Azure AD, ADFS, etc). Submit your metadata URL or XML plus the email domain(s) it should apply to - a Registry admin reviews and approves every request before it goes live."
       }
-    }
+    },
+    "dataAccessRequests": "Data access requests"
   },
   "OrganisationStats": {
     "affiliatedUsers": "Affiliated Users",
@@ -2906,5 +2907,24 @@
     "emailTitle": "Email us",
     "emailDescription": "Finally, you can always email us at <emailLink>enquiries@safepeopleregistry.org</emailLink> if you have thoughts not covered by the above!",
     "emailButton": "Email us"
+  },
+  "DataAccessRequest": {
+    "button": "Data Access Request",
+    "title": "Data access request",
+    "close": "Return to Safe People Registry",
+    "error": "The data access request couldn't be opened. Please try again later.",
+    "listTitle": "Requests for this project",
+    "listIntro": "Your data access requests for this project, including withdrawn and decided ones. Open one to continue it or see where it's got to.",
+    "start": "Start a new request",
+    "startError": "The new request couldn't be started. Please try again later."
+  },
+  "CustodianDataAccessRequests": {
+    "title": "Data access requests",
+    "intro": "Requests from researchers for data you hold. Open one to review it, message the applicant, or make a decision.",
+    "settings": "DAM settings",
+    "settingsError": "The settings couldn't be opened. Please try again later.",
+    "loading": "Loading data access requests",
+    "error": "Data access requests couldn't be shown. Please try again later.",
+    "unavailable": "Data access requests are not available yet."
   }
 }

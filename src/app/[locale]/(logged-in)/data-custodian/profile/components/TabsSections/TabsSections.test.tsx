@@ -18,3 +18,32 @@ describe("<TabsSections />", () => {
     expect(tab).toHaveAttribute("href", path);
   });
 });
+
+describe("<TabsSections /> data access requests", () => {
+  const env = process.env;
+
+  afterEach(() => {
+    process.env = env;
+  });
+
+  it("links to the custodian's data access requests when the DAM is set up", () => {
+    process.env = { ...env, NEXT_PUBLIC_DAM_API_URL: "http://dam.test/api/v1" };
+    render(<TabsSections tabId={PageTabs.DATA_ACCESS_REQUESTS} />);
+
+    expect(
+      screen.getByRole("tab", { name: "Data access requests" })
+    ).toHaveAttribute(
+      "href",
+      `/en${ROUTES.profileCustodianDataAccessRequests.path}`
+    );
+  });
+
+  it("leaves it out when it isn't", () => {
+    process.env = { ...env, NEXT_PUBLIC_DAM_API_URL: "" };
+    render(<TabsSections tabId={PageTabs.HOME} />);
+
+    expect(
+      screen.queryByRole("tab", { name: "Data access requests" })
+    ).not.toBeInTheDocument();
+  });
+});

@@ -5,6 +5,7 @@ enum PageTabs {
   CONFIGURATION = "configuration",
   ORGANISATIONS = "organisations",
   PROJECTS = "projects",
+  DATA_ACCESS_REQUESTS = "data-access-requests",
 }
 
 enum ConfigurationSubTabs {
