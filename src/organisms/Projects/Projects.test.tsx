@@ -1,13 +1,31 @@
 import { EntityType } from "@/types/api";
+import { mock200Json, mockPagedResults } from "jest.utils";
 import {
   commonAccessibilityTests,
   render,
+  screen,
+  userEvent,
   waitFor,
 } from "../../utils/testUtils";
 import Projects from ".";
 
 const renderProjects = ({ variant }: { variant: EntityType }) =>
   render(<Projects variant={variant} />);
+
+const mockNoProjects = ({ onlyWhenSearching = false } = {}) => {
+  const defaultFetch = global.fetch.getMockImplementation();
+
+  global.fetch.mockImplementation((url: string, init?: RequestInit) => {
+    const isProjectsRequest = url.includes("/custodians/1/projects");
+    const isTitleSearch = /[?&]title/.test(url);
+
+    if (isProjectsRequest && (!onlyWhenSearching || isTitleSearch)) {
+      return mock200Json(mockPagedResults([]));
+    }
+
+    return defaultFetch(url, init);
+  });
+};
 
 describe("Organisation Projects", () => {
   it("display 10 projects", async () => {
@@ -44,6 +62,48 @@ describe("Custodian Projects", () => {
 
   it("has no accessibility violations", async () => {
     commonAccessibilityTests(renderProjects({ variant: EntityType.CUSTODIAN }));
+  });
+
+  describe("when there are no results", () => {
+    it("shows how to add a project when there are no projects", async () => {
+      mockNoProjects();
+      renderProjects({ variant: EntityType.CUSTODIAN });
+
+      expect(
+        await screen.findByText(/there are no projects yet/)
+      ).toBeInTheDocument();
+    });
+
+    it("shows the no search match message when no projects match the search", async () => {
+      mockNoProjects({ onlyWhenSearching: true });
+      renderProjects({ variant: EntityType.CUSTODIAN });
+
+      const searchInput = screen.getByRole("textbox");
+      await userEvent.type(searchInput, "Nothing{enter}");
+
+      expect(
+        await screen.findByText(/No projects matching "Nothing"/)
+      ).toBeInTheDocument();
+    });
+
+    it("shows the search and filter message when a filtered search has no match", async () => {
+      mockNoProjects({ onlyWhenSearching: true });
+      renderProjects({ variant: EntityType.CUSTODIAN });
+
+      await changeSelectValueByLabelText(/Filter by status/, "Approved", {
+        component: "ActionList",
+      });
+      await userEvent.keyboard("{Escape}");
+
+      const searchInput = screen.getByRole("textbox");
+      await userEvent.type(searchInput, "Nothing{enter}");
+
+      expect(
+        await screen.findByText(
+          /No projects matching "Nothing" were found with the selected filters/
+        )
+      ).toBeInTheDocument();
+    });
   });
 });
 

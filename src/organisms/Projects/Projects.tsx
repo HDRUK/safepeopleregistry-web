@@ -86,6 +86,22 @@ export default function Projects({
     enabled: includeSponsorship,
   });
 
+  const searchedTitle = String(queryParams["title[]"] ?? "").trim();
+  const isFiltered = !!queryParams.filter || !!queryParams.active;
+
+  const getNoResultsMessage = () => {
+    if (searchedTitle && isFiltered) {
+      return t("noSearchAndFilterResultsProjects", { search: searchedTitle });
+    }
+    if (searchedTitle) {
+      return t("noSearchResultsProjects", { search: searchedTitle });
+    }
+    if (isFiltered) return t("noFilterResultsProjects");
+    if (variant === EntityType.CUSTODIAN) return t("noProjectsCustodian");
+
+    return t("noProjects");
+  };
+
   const extraColumns: ColumnDef<ResearcherProject>[] = useMemo(
     () => [
       createDefaultColumn("title", {
@@ -178,6 +194,7 @@ export default function Projects({
         )}
         <ProjectsTable
           total={total}
+          noResultsMessage={getNoResultsMessage()}
           last_page={last_page}
           setPage={setPage}
           data={projectsData}

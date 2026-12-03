@@ -1999,6 +1999,9 @@
       "addNewMemberButton": "Add a new member",
       "requestAddNewMemberButton": "Request member is affiliated",
       "noResultsMessageProject": "It looks like there are no users associated with this project. You can add a new member by clicking the button above.",
+      "noSearchResultsMessageProject": "No users matching \"{search}\" are on this project. If they should be, you can add them by clicking the \"Add a new member\" button above.",
+      "noSearchAndFilterResultsMessageProject": "No users matching \"{search}\" were found with the selected filters. Try clearing the filters to search everyone on this project.",
+      "noFilterResultsMessageProject": "No users on this project match the selected filters. Try changing the filters, or add a new member by clicking the button above.",
       "noResultsMessage": "It looks like there are no users for any projects. Navigate to a project and under 'Safe People' where you have the ability to add a user to a project.",
       "errorMessage": "Couldn't get the users for this project. Please try again or <contactLink>contact support</contactLink> if the problem persists.",
       "organisationStatus": "Organisation status"
@@ -2062,6 +2065,11 @@
     "validationStatus": "Validation status",
     "errorResultsProjects": "Unable to get a list of projects. Please try again or contact us on <contact></contact>",
     "noResultsProjects": "No projects found for the current search terms.",
+    "noSearchResultsProjects": "No projects matching \"{search}\" were found. Check the spelling or try a different project name.",
+    "noSearchAndFilterResultsProjects": "No projects matching \"{search}\" were found with the selected filters. Try clearing the filters to search all projects.",
+    "noFilterResultsProjects": "No projects match the selected filters. Try changing or clearing the filters.",
+    "noProjectsCustodian": "It looks like there are no projects yet. You can add a project by clicking the \"Add new project\" button above.",
+    "noProjects": "It looks like there are no projects to show yet.",
     "SafeData": {
       "noProjectDetails": "Data does not exist for this section yet",
       "datasets": "Linked datasets",
