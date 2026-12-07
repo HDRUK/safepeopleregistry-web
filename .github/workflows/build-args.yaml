@@ -44,4 +44,6 @@ jobs:
          ARGS+="--build-arg NEXT_PUBLIC_GTM_ID=${{ vars.NEXT_PUBLIC_GTM_ID }} "
          ARGS+="--build-arg IDVT_SUPPLIER_BASE_URL=${{ vars.IDVT_SUPPLIER_BASE_URL }} "
          ARGS+="--build-arg IDVT_SUPPLIER_API_KEY "
+         ARGS+="--build-arg NEXT_PUBLIC_DAM_API_URL=${{ vars.NEXT_PUBLIC_DAM_API_URL }} "
+         ARGS+="--build-arg NEXT_PUBLIC_DAM_TENANT=${{ vars.NEXT_PUBLIC_DAM_TENANT }} "
          echo "docker_build_args=$ARGS" >> "$GITHUB_OUTPUT"
