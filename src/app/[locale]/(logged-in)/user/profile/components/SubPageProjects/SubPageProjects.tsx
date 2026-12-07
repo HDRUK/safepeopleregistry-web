@@ -12,6 +12,7 @@ import { ResearcherProject } from "@/types/application";
 import { getSponsor, getSponsorshipStatus } from "@/utils/application";
 import { useEffect } from "react";
 import { useFeatures } from "@/components/FeatureProvider";
+import DataAccessRequest from "@/organisms/DataAccessRequest";
 import { PageTabs, ProjectsSubTabs } from "../../consts/tabs";
 import SubTabsSections from "../SubTabSections";
 import SubTabsContents from "../SubsTabContents";
@@ -57,6 +58,7 @@ export default function SubPageProjects({ params, projectData }: PageProps) {
               }
               sponsorshipStatus={isSponsorship && sponsorshipStatus}
             />
+            <DataAccessRequest projectId={project.id} />
             <Guidance {...guidance} isCollapsible={false} infoWidth="100%" />
           </PageColumnDetails>
         </PageColumns>

@@ -3,6 +3,7 @@
 import { useStore } from "@/data/store";
 import { Link } from "@/i18n/routing";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
+import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import ManageAccountsOutlinedIcon from "@mui/icons-material/ManageAccountsOutlined";
 import CorporateFareIcon from "@mui/icons-material/CorporateFare";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
@@ -55,6 +56,17 @@ export default function TabsSections({ tabId }: TabsSectionsProps) {
           value={PageTabs.PROJECTS}
           iconPosition="start"
         />
+        {/* Only when the Data Access Module is set up. */}
+        {!!process.env.NEXT_PUBLIC_DAM_API_URL && (
+          <Tab
+            icon={<FactCheckOutlinedIcon />}
+            label={t("dataAccessRequests")}
+            href={routes.profileCustodianDataAccessRequests.path}
+            component={Link}
+            value={PageTabs.DATA_ACCESS_REQUESTS}
+            iconPosition="start"
+          />
+        )}
         <Tab
           icon={<GroupOutlinedIcon />}
           label={t("users")}

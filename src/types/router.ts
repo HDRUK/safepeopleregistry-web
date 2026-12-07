@@ -45,6 +45,7 @@ interface Routes {
   profileCustodianOrganisationsDataSecurityCompliance: RouteConfig;
   profileCustodianOrganisationsAutomatedFlags: RouteConfig;
   profileCustodianConfiguration: RouteConfig;
+  profileCustodianDataAccessRequests: RouteConfig;
   profileCustodianConfigurationWebhooks: RouteConfig;
   profileCustodianConfigurationIntegrations: RouteConfig;
   profileCustodianConfigurationRules: RouteConfig;

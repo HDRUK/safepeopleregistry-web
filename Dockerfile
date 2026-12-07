@@ -4,6 +4,8 @@ RUN mkdir -p /usr/src
 WORKDIR /usr/src
 
 COPY package*.json ./
+# Vendored tarballs referenced by `file:` deps in package.json must exist before npm install
+COPY packages ./packages
 
 ENV NODE_ENV production
 ENV WATCHPACK_POLLING true
@@ -35,6 +37,8 @@ ARG NEXT_PUBLIC_LOCAL_ENV
 ARG NEXT_PUBLIC_GTM_ID
 ARG IDVT_SUPPLIER_API_KEY
 ARG IDVT_SUPPLIER_BASE_URL
+ARG NEXT_PUBLIC_DAM_API_URL
+ARG NEXT_PUBLIC_DAM_TENANT
 
 RUN npm install
 
