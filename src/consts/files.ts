@@ -14,6 +14,8 @@ enum FileType {
   RESEARCHER_LIST = "RESEARCHER_LIST",
   DECLARATION = "DECLARATION",
   DECLARATION_SRO = "DECLARATION_SRO",
+  CUSTODIAN_DECLARATION = "custodian_declaration",
+  USER_DECLARATION = "user_declaration",
 }
 
 export {

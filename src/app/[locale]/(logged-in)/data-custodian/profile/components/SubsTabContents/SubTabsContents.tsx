@@ -27,6 +27,7 @@ import ProjectsSafeSettings from "../ProjectsSafeSettings";
 import Rules from "../Rules";
 import SsoTenants from "../SsoTenants";
 import UserCustodianOrgInfo from "../UserCustodianOrgInfo";
+import UserDeclarationsConfig from "../UserDeclarationsConfig";
 import UserProjects from "../UserProjects";
 import ValidationChecks from "../ValidationChecks";
 import Webhooks from "../Webhooks";
@@ -75,6 +76,9 @@ export default function SubTabsContents({
       break;
     case ConfigurationSubTabs.SSO:
       content = <SsoTenants />;
+      break;
+    case ConfigurationSubTabs.USER_DECLARATIONS:
+      content = <UserDeclarationsConfig />;
       break;
     case UserSubTabs.HISTORY:
       content = <UserHistory />;

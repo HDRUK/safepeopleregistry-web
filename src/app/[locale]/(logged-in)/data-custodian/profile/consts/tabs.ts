@@ -14,6 +14,7 @@ enum ConfigurationSubTabs {
   RULES = "rules",
   VALIDATION_CHECKS = "validation-checks",
   SSO = "sso",
+  USER_DECLARATIONS = "user-declarations",
 }
 
 enum ProjectsSubTabs {
@@ -31,6 +32,7 @@ enum UserSubTabs {
   IDENTITY = "identity",
   TRAINING_ACCREDITATIONS = "training_accreditations",
   HISTORY = "history",
+  USER_DECLARATIONS = "user_declarations",
 }
 
 enum OrganisationsSubTabs {

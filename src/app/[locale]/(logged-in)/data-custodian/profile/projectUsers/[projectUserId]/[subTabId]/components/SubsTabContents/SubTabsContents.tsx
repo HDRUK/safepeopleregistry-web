@@ -7,6 +7,7 @@ import UserHistory from "@/organisms/UserHistory";
 import UserIdentity from "@/organisms/UserIdentity";
 import UserTrainingAccreditations from "@/organisms/UserTrainingAccreditations";
 import { EntityType } from "@/types/api";
+import CustodianUserDeclaration from "@/organisms/CustodianUserDeclaration";
 import UserCustodianOrgInfo from "../../../../../components/UserCustodianOrgInfo";
 import UserProjects from "../../../../../components/UserProjects";
 import { UserSubTabs } from "../../../../../consts/tabs";
@@ -53,6 +54,9 @@ export default function SubTabsContents({
           variant={EntityType.CUSTODIAN}
         />
       );
+      break;
+    case UserSubTabs.USER_DECLARATIONS:
+      content = <CustodianUserDeclaration registryId={registryId} />;
       break;
     default:
       content = null;
