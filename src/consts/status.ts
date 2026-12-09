@@ -43,4 +43,5 @@ export enum StatusCategory {
   AFFILIATION = "affiliation",
   PROJECT = "project",
   SPONSORSHIP = "sponsorship",
+  TEAM_MEMBER = "teamMember",
 }

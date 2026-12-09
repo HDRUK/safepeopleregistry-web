@@ -8,7 +8,7 @@ import { PageSection } from "@/modules";
 import { UsersResponse } from "@/services/users";
 import { User } from "@/types/application";
 import { ResponseJson } from "@/types/requests";
-import { getName } from "@/utils/application";
+import { getName, getTeamMemberAccountStatus } from "@/utils/application";
 import { formatShortDate } from "@/utils/date";
 import { canRemoveDelegate } from "@/utils/organisationRole";
 import { Box, Button } from "@mui/material";
@@ -19,7 +19,7 @@ import { useState } from "react";
 import EditDelegate, { EditDelegateModal } from "../EditDelegate";
 import InviteDelegateForm from "../InviteDelegateForm";
 import ChipStatus from "@/components/ChipStatus";
-import { Status } from "@/consts/application";
+import { StatusCategory } from "@/consts/status";
 
 const NAMESPACE_TRANSLATION_PROFILE = "ProfileOrganisation";
 
@@ -42,9 +42,12 @@ const DelegateTable = ({
   const [editingDelegate, setEditingDelegate] = useState<User | null>(null);
   const [openEditModal, setOpenEditModal] = useState<boolean>(false);
 
-  const renderAccountStatus = (accountStatus?: string) => (
+  const renderAccountStatus = (accountStatus?: string | null) => (
     <Box sx={{ display: "flex", justifyContent: "center" }}>
-      <ChipStatus status={accountStatus?.toLowerCase() as Status} />
+      <ChipStatus
+        status={getTeamMemberAccountStatus(accountStatus)}
+        statusCategory={StatusCategory.TEAM_MEMBER}
+      />
     </Box>
   );
 
@@ -93,7 +96,7 @@ const DelegateTable = ({
     {
       accessorKey: "invite_status",
       header: "Account status",
-      cell: info => renderAccountStatus(info.getValue() as string),
+      cell: info => renderAccountStatus(info.row.original.invite_status),
     },
     {
       accessorKey: "created_at",
