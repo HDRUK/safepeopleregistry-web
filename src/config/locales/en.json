@@ -528,6 +528,10 @@
       "sso": {
         "infoTitle": "Guidance",
         "info": "Request a SAML single sign-on connection so your staff can sign in with your own Identity Provider (Okta, Azure AD, ADFS, etc). Submit your metadata URL or XML plus the email domain(s) it should apply to - a Registry admin reviews and approves every request before it goes live."
+      },
+      "user-declarations": {
+        "infoTitle": "Guidance",
+        "info": "Set the User declaration that Users must sign before they work on your projects.\n\nChoose an embedded declaration to have Users sign online by typing their name, or upload a PDF for Users to print, sign, scan and upload.\n\nChanging the declaration text or PDF creates a new version. Signatures on earlier versions stay valid until they expire.\n\nAdd the manual check to show whether a User has signed your declaration, and that it is still in date, in your validation checklist."
       }
     },
     "dataAccessRequests": "Data access requests",

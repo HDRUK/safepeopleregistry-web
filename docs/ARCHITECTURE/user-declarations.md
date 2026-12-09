@@ -55,6 +55,8 @@ Downloads (`downloadDeclaration`, `downloadUserDeclarationSignature`, `downloadC
 
 A `react-hook-form` and `yup` form. The text is required for `embedded`, and a processed PDF is required for `pdf` ("Upload a PDF declaration before saving"). A new PDF is uploaded through `POST /files` (`file_type=custodian_declaration`, `entity_type=CUSTODIAN`, `custodian_id`). `file_id` is only set on the form once the scan has passed. While a replacement uploads or scans, `file_id` is cleared, so Save can't quietly re-save the previous PDF. If the replacement fails its scan, the saved PDF is selected again. Validity is stored as `null` (indefinite) or 6/12/24/36 months. Only a `CUSTODIAN_ADMIN` (`useIsCustodianAdmin`) can edit. Everyone else sees a disabled form with no upload or Save. Saving invalidates the declaration and the Custodian's validation checks, because the API may create or disable the manual check.
 
+The Guidance panel beside the form comes from the Configuration `SubPage`, like every other Configuration sub-tab, using `CustodianProfile.guidance.user-declarations` in `en.json`. The form doesn't render its own.
+
 ### Custodian view and checklist
 
 The Custodian view shows the **version the User signed** (`signature.version`), not the current version. If `seal_valid === false` it shows an error alert saying the signature record failed its integrity check. For the `user_declaration_signed` check, the checklist card shows the question text, a Signed / Expired / Not signed chip and a line such as "Signed 12 Mar 2026 · expires 12 Mar 2028". The chip and the line share one query.
@@ -69,3 +71,4 @@ Signatures hold personal data: typed names, IP addresses, user agents and scans 
 - `data-custodian/profile/components/UserDeclarationsConfig/UserDeclarationsConfig.test.tsx`: validation, read-only, saving and uploading.
 - `src/organisms/CustodianUserDeclaration`, `src/organisms/ActionsPanelValidationCheck`: the Custodian view and the checklist card.
 - The `TabsSections` and `SubTabSections` tests check that the flag hides the tabs.
+- `data-custodian/profile/components/SubPage/SubPage.test.tsx`: every Configuration sub-tab has guidance in `en.json`, so a new sub-tab can't show raw translation keys.

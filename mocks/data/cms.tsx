@@ -709,27 +709,3 @@ export const mockedUserDeclarationsGuidanceProps = {
     </>
   ),
 };
-
-export const mockedCustodianDeclarationGuidanceProps = {
-  infoTitle: "Guidance",
-  info: (
-    <>
-      <Typography mb={3}>
-        Set the User declaration that Users must sign before they work on your
-        projects.
-      </Typography>
-      <Typography mb={3}>
-        Choose an embedded declaration to have Users sign online by typing their
-        name, or upload a PDF for Users to print, sign, scan and upload.
-      </Typography>
-      <Typography mb={3}>
-        Changing the declaration text or PDF creates a new version. Signatures
-        on earlier versions stay valid until they expire.
-      </Typography>
-      <Typography>
-        Add the manual check to show whether a User has signed your declaration,
-        and that it is still in date, in your validation checklist.
-      </Typography>
-    </>
-  ),
-};

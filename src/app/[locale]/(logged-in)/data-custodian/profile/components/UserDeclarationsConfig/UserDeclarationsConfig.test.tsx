@@ -78,6 +78,15 @@ describe("<UserDeclarationsConfig />", () => {
     jest.useRealTimers();
   });
 
+  it("leaves the Guidance panel to the Configuration page", async () => {
+    renderConfig();
+
+    await screen.findByRole("heading", { name: "User declarations" });
+    expect(
+      screen.queryByRole("heading", { name: "Guidance" })
+    ).not.toBeInTheDocument();
+  });
+
   it("is not available when the feature flag is off", () => {
     renderConfig({ enabled: false });
 
