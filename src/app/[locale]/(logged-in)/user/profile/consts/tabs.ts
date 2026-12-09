@@ -4,6 +4,7 @@ enum PageTabs {
   IDENTITY = "identity",
   DIGITAL_IDENTIFIERS = "digital-identifiers",
   TRAINING = "training",
+  USER_DECLARATIONS = "user-declarations",
   HOME = "home",
   PROJECTS = "projects",
 }

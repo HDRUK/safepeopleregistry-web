@@ -687,3 +687,49 @@ export const mockedCookiePolicy = {
 export const mockedPrivacyPolicy = {
   infoTitle: "Privacy Policy",
 };
+
+export const mockedUserDeclarationsGuidanceProps = {
+  infoTitle: "Why do we need this information?",
+  info: (
+    <>
+      <Typography mb={3}>
+        Some Data Custodians ask everyone who works on their projects to sign a
+        User declaration before they are given access. It sets out what the
+        Custodian expects of you when you use their data.
+      </Typography>
+      <Typography mb={3}>
+        Signing it here keeps a record the Custodian can check when they
+        validate you for a project. Some declarations expire, and you will be
+        asked to sign them again.
+      </Typography>
+      <Typography>
+        If you know you will work with a Custodian in future, you can add and
+        pre-sign their User declaration now to speed things up.
+      </Typography>
+    </>
+  ),
+};
+
+export const mockedCustodianDeclarationGuidanceProps = {
+  infoTitle: "Guidance",
+  info: (
+    <>
+      <Typography mb={3}>
+        Set the User declaration that Users must sign before they work on your
+        projects.
+      </Typography>
+      <Typography mb={3}>
+        Choose an embedded declaration to have Users sign online by typing their
+        name, or upload a PDF for Users to print, sign, scan and upload.
+      </Typography>
+      <Typography mb={3}>
+        Changing the declaration text or PDF creates a new version. Signatures
+        on earlier versions stay valid until they expire.
+      </Typography>
+      <Typography>
+        Add the manual check to show whether a User has signed your declaration,
+        and that it is still in date, in your validation checklist.
+      </Typography>
+    </>
+  ),
+};

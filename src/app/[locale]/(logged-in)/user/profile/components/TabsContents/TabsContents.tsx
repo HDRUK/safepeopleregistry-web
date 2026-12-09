@@ -10,6 +10,7 @@ import Experience from "../Experience";
 import Home from "../Home";
 import Identity from "../Identity";
 import Trainings from "../Trainings";
+import UserDeclarations from "../UserDeclarations";
 
 interface TabsContentsProps {
   tabId: string;
@@ -27,6 +28,7 @@ export default function TabsContents({ tabId }: TabsContentsProps) {
       {tabId === PageTabs.EXPERIENCE && <Experience />}
       {tabId === PageTabs.AFFILIATIONS && <AffiliationsPage />}
       {tabId === PageTabs.TRAINING && <Trainings />}
+      {tabId === PageTabs.USER_DECLARATIONS && <UserDeclarations />}
       {tabId === PageTabs.HOME && <Home />}
       {tabId === PageTabs.PROJECTS && <Projects />}
     </>
