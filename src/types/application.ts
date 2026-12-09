@@ -135,6 +135,7 @@ interface CustodianUser {
   email: string;
   custodian_id: number;
   user_permissions: UserPermission[];
+  invite_status?: string | null;
 }
 
 interface UserProfileCompletionFields {
@@ -205,6 +206,7 @@ type User = WithModelState<{
   first_name: string;
   last_name: string;
   email: string;
+  invite_status?: string | null;
   user_group: UserGroup;
   permissions: Permission[];
   profile_completed_at: string | null;

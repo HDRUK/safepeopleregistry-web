@@ -120,6 +120,8 @@
       "email_failed": "Failed",
       "registered": "Safe People Registry account created",
       "invited": "Invited",
+      "team_member_invited": "Invited",
+      "team_member_created": "Created",
       "sponsorship_pending": "Pending",
       "sponsorship_rejected": "Declined",
       "sponsorship_approved": "Confirmed",
@@ -255,6 +257,10 @@
         "sponsorship_approved": "Sponsoring Organisation has confirmed the sponsorship.",
         "sponsorship_rejected": "Sponsoring Organisation has declined the sponsorship.",
         "invited": "Sponsoring Organisation has been invited but has not yet registered on the system."
+      },
+      "teamMember": {
+        "team_member_invited": "An invite has been sent, but this person has not yet registered.",
+        "team_member_created": "This person has registered and verified their email address."
       }
     },
     "sponsorshipStatus": "Sponsorship",
