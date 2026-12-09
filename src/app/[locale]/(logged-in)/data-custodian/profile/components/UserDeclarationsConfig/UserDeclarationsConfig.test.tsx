@@ -145,6 +145,76 @@ describe("<UserDeclarationsConfig />", () => {
     expect(putCustodianDeclaration).not.toHaveBeenCalled();
   });
 
+  it("won't re-save the old PDF while its replacement is still being virus scanned", async () => {
+    const pendingFile = mockedFile({
+      id: 73,
+      name: "replacement.pdf",
+      status: FileStatus.PENDING,
+    });
+    (postFile as jest.Mock).mockResolvedValue({ data: pendingFile });
+    (getFile as jest.Mock).mockResolvedValue({ data: pendingFile });
+
+    const { user } = renderConfig({ declaration: PDF_DECLARATION });
+    await screen.findByRole("button", { name: "our-declaration.pdf" });
+
+    fireEvent.change(screen.getByLabelText("File input"), {
+      target: {
+        files: [
+          new window.File(["pdf"], "replacement.pdf", {
+            type: "application/pdf",
+          }),
+        ],
+      },
+    });
+    await user.click(await screen.findByRole("button", { name: "Close" }));
+    await user.click(screen.getByRole("button", { name: "Save" }));
+
+    expect(
+      await screen.findByText("Upload a PDF declaration before saving")
+    ).toBeInTheDocument();
+    expect(putCustodianDeclaration).not.toHaveBeenCalled();
+  });
+
+  it("keeps the saved PDF if its replacement fails the virus scan", async () => {
+    jest.useFakeTimers({ advanceTimers: true });
+    const pendingFile = mockedFile({
+      id: 74,
+      name: "infected.pdf",
+      status: FileStatus.PENDING,
+    });
+    (postFile as jest.Mock).mockResolvedValue({ data: pendingFile });
+    (getFile as jest.Mock)
+      .mockResolvedValueOnce({ data: pendingFile })
+      .mockResolvedValue({
+        data: { ...pendingFile, status: FileStatus.FAILED },
+      });
+
+    const { user } = renderConfig({ declaration: PDF_DECLARATION });
+    await screen.findByRole("button", { name: "our-declaration.pdf" });
+
+    fireEvent.change(screen.getByLabelText("File input"), {
+      target: {
+        files: [
+          new window.File(["pdf"], "infected.pdf", { type: "application/pdf" }),
+        ],
+      },
+    });
+    await waitFor(() => expect(postFile).toHaveBeenCalled());
+    await user.click(await screen.findByRole("button", { name: "Close" }));
+    await act(() => jest.advanceTimersByTimeAsync(2000));
+    await waitFor(() =>
+      expect(getFile).toHaveBeenLastCalledWith(74, expect.anything())
+    );
+
+    await user.click(screen.getByRole("button", { name: "Save" }));
+
+    await waitFor(() => {
+      expect(savedPayload()).toEqual(
+        expect.objectContaining({ type: DeclarationType.PDF, file_id: 44 })
+      );
+    });
+  });
+
   it("can't be changed by a Custodian user who isn't an admin", async () => {
     renderConfig({
       isAdmin: false,

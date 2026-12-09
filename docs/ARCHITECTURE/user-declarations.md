@@ -42,7 +42,7 @@ Server actions are in `src/app/actions/declarations/`. Query and mutation factor
 | `putCustodianDeclarationQuery(custodianId)` | `PUT /custodians/{custodianId}/declaration` |
 | `getCustodianRegistryDeclarationQuery(custodianId, registryId)` | `GET /custodians/{custodianId}/registries/{registryId}/declaration` |
 
-Downloads (`downloadDeclaration`, `downloadUserDeclarationSignature`, `downloadCustodianDeclarationSignature`) return `{ blob, fileName }` and are saved with `downloadBlob`. They share `downloadDeclarationFile.ts`, which is deliberately not a server action so the client can't pass it an arbitrary URL.
+Downloads (`downloadDeclaration`, `downloadUserDeclarationSignature`, `downloadCustodianDeclarationSignature`) return `{ blob, fileName }` and are saved with `downloadBlob`. On a User's profile the Custodian can always download the signed copy: the User's scan for PDF declarations, or the certificate of signing for typed ones, shown under the signed text. They share `downloadDeclarationFile.ts`, which is deliberately not a server action so the client can't pass it an arbitrary URL.
 
 ### Signing
 
@@ -53,7 +53,7 @@ Downloads (`downloadDeclaration`, `downloadUserDeclarationSignature`, `downloadC
 
 ### Custodian configuration
 
-A `react-hook-form` and `yup` form. The text is required for `embedded`, and a processed PDF is required for `pdf` ("Upload a PDF declaration before saving"). A new PDF is uploaded through `POST /files` (`file_type=custodian_declaration`, `entity_type=CUSTODIAN`, `custodian_id`). `file_id` is only set on the form once the scan has passed. Validity is stored as `null` (indefinite) or 6/12/24/36 months. Only a `CUSTODIAN_ADMIN` (`useIsCustodianAdmin`) can edit. Everyone else sees a disabled form with no upload or Save. Saving invalidates the declaration and the Custodian's validation checks, because the API may create or disable the manual check.
+A `react-hook-form` and `yup` form. The text is required for `embedded`, and a processed PDF is required for `pdf` ("Upload a PDF declaration before saving"). A new PDF is uploaded through `POST /files` (`file_type=custodian_declaration`, `entity_type=CUSTODIAN`, `custodian_id`). `file_id` is only set on the form once the scan has passed. While a replacement uploads or scans, `file_id` is cleared, so Save can't quietly re-save the previous PDF. If the replacement fails its scan, the saved PDF is selected again. Validity is stored as `null` (indefinite) or 6/12/24/36 months. Only a `CUSTODIAN_ADMIN` (`useIsCustodianAdmin`) can edit. Everyone else sees a disabled form with no upload or Save. Saving invalidates the declaration and the Custodian's validation checks, because the API may create or disable the manual check.
 
 ### Custodian view and checklist
 

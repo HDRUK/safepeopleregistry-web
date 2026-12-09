@@ -174,6 +174,45 @@ describe("<CustodianUserDeclaration />", () => {
     });
   });
 
+  it("lets the custodian download the certificate of a typed signature alongside the text", async () => {
+    const blob = new Blob(["%PDF"]);
+    (downloadCustodianDeclarationSignature as jest.Mock).mockResolvedValue({
+      blob,
+      fileName: "user-declaration-certificate-62.pdf",
+    });
+
+    const { user } = renderDeclaration({
+      declaration: SIGNED_VERSION,
+      signature: mockedDeclarationSignature({
+        id: 62,
+        method: DeclarationSignatureMethod.TYPED,
+        signed_name: "Jane Doe",
+        version: SIGNED_VERSION,
+        file: null,
+      }),
+    });
+
+    expect(
+      await screen.findByLabelText("Signed User declaration text")
+    ).toHaveTextContent("Version one text. Second line.");
+    await user.click(
+      screen.getByRole("button", {
+        name: "Download the signed User declaration",
+      })
+    );
+
+    await waitFor(() => {
+      expect(downloadCustodianDeclarationSignature).toHaveBeenCalledWith(
+        CUSTODIAN_ID,
+        62
+      );
+      expect(downloadBlob).toHaveBeenCalledWith(
+        blob,
+        "user-declaration-certificate-62.pdf"
+      );
+    });
+  });
+
   it("has no accessibility violations", async () => {
     const rendered = renderDeclaration({});
 

@@ -87,11 +87,7 @@ export default function CustodianUserDeclaration({
             })}
           </Message>
         )}
-        {isPdf ? (
-          <Button variant="outlined" onClick={handleDownload}>
-            {t("downloadSigned")}
-          </Button>
-        ) : (
+        {!isPdf && (
           <DeclarationText
             text={signedVersion?.body}
             label={t("declarationAriaLabel")}
@@ -99,6 +95,10 @@ export default function CustodianUserDeclaration({
             sx={{ width: "100%" }}
           />
         )}
+        {/* The user's scan (PDF) or the certificate of signing (typed). */}
+        <Button variant="outlined" onClick={handleDownload}>
+          {t("downloadSigned")}
+        </Button>
         <Box>
           <Typography sx={{ fontWeight: 600 }}>
             {t("signed", {

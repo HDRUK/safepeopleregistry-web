@@ -60,13 +60,21 @@ export default function PdfDeclarationField({
     allowedExtensions: PDF_EXTENSIONS,
   });
 
-  // The API only accepts a PDF that has passed its virus scan.
+  const savedFileId = savedVersion?.file?.id ?? null;
+
+  // The API only accepts a PDF that has passed its virus scan. While a replacement uploads
+  // or scans, no PDF is selected, so Save can't quietly re-save the old one. If the
+  // replacement fails its scan, the saved PDF is selected again.
   useEffect(() => {
-    if (file?.id && isScanComplete) {
+    if (isUploading || isScanning) {
+      setValue("file_id", null, { shouldDirty: true });
+    } else if (isScanFailed) {
+      setValue("file_id", savedFileId, { shouldDirty: true });
+    } else if (file?.id && isScanComplete) {
       setValue("file_id", file.id, { shouldDirty: true });
       clearErrors("file_id");
     }
-  }, [file?.id, isScanComplete]);
+  }, [file?.id, isUploading, isScanning, isScanComplete, isScanFailed]);
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const fileFromEvent = getFileFromEvent(e);
