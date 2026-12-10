@@ -21,7 +21,7 @@ export default function PageColumnDetails({
   ...restProps
 }: PageColumnDetailsProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const scrollKey = pathname.substring(0, pathname.lastIndexOf("/"));
 
   useEffect(() => {
