@@ -472,7 +472,7 @@
     "postCustodianUserInviteError": "There was a problem inviting this team member. Please contact them directly or contact us at <contactLink></contactLink>",
     "configurationRules": "Automated Flags",
     "configurationRulesTitle": "Automated Flags",
-    "configurationValidationChecks": "Manual checks",
+    "configurationValidationChecks": "Checklist",
     "configurationWebhooks": "Webhooks",
     "webhookError": "There was a problem with the webhook configuration. Please try again or contact us at <contactLink></contactLink>",
     "configurationIntegrations": "Integrations",
@@ -994,7 +994,7 @@
     "emailDescription": "Your email address at this Organisation, which you will need to verify by clicking a link in an email automatically sent to that account.",
     "sroEmailDescription": "The email address of the proposed SRO at your Organisation, which they will need to verify by clicking a link in an email automatically sent to that account.",
     "departmentRequiredInvalid": "Department is required",
-    "postDelegatesSuccess": "Delegate invited successfully. They should have recieved an email to register",
+    "postDelegatesSuccess": "Delegate invited successfully. They should have received an email to register",
     "postDelegatesError": "There was a problem with inviting this Delegate. Please try again",
     "inviteUserConflict": "The email for this user has already been invited or already has an account!",
     "roleRequiredInvalid": "Role is required",
@@ -1391,7 +1391,7 @@
     "completeAffiliationButton": "Complete your affiliation",
     "verifyAffiliationEmailWarning": "Verify your professional email address for your affiliation with {organisationName}. Check your inbox for the verification email, or resend it.",
     "otherAffiliationsAlsoNeedThis": "{count, plural, one {# other affiliation also needs this.} other {# other affiliations also need this.}}",
-    "affiliationsIncompleteIndicator":"An affiliation needs your action",
+    "affiliationsIncompleteIndicator": "An affiliation needs your action",
     "affiliationEndDateLabel": "Expected end date (optional)",
     "affiliationEndDateDescription": "Leave blank if you don't know it. We will remind you a month before.",
     "affiliationEndDateSetByOrganisation": "Your Organisation has recorded this end date, so only they can change it.",
@@ -2205,7 +2205,7 @@
     "alertCancel": "Back to homepage"
   },
   "ActionValidationPanel": {
-    "title": "Manual Checks",
+    "title": "Checklist",
     "updateStatusButton": "Update status"
   },
   "ActionValidationMakeDecision": {
@@ -2522,7 +2522,7 @@
     "copied": "Copied"
   },
   "ValidationChecks": {
-    "heading": "Manual checks",
+    "heading": "Checklist",
     "description": "You can configure manual checks for your Administrators and Approvers to confirm that they have checked the relevant data when validating a User or Organisation. This includes the ability to upload any relevant comments associated with that check. The list below provides examples which can be configured to meet your needs.",
     "userChecksTitle": "User",
     "organisationChecksTitle": "Organisation",

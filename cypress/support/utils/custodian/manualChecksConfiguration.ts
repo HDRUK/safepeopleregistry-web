@@ -4,7 +4,7 @@ import { faker } from "@faker-js/faker";
 // (spinner polling + 1s network-idle wait) in favour of letting each caller's
 // own specific assertion (skeleton gone, button visible, etc.) gate progress.
 const goToManualChecksTab = () => {
-  cy.contains('[data-cy="sub-tabs-navigation"] a', "Manual checks")
+  cy.contains('[data-cy="sub-tabs-navigation"] a', "Checklist")
     .should("be.visible")
     .invoke("attr", "href")
     .then(href => cy.visitFirst((href as string).replace(/^\/[a-z-]+\//, "/")));
@@ -67,7 +67,7 @@ const hasCancelButtonTakesBackToTheManualChecksPageForUsersConfigurationManualCh
     goToManualChecksTab();
     cy.contains("button", "Add manual check").should("exist").click();
     cy.contains("button", "Cancel").should("exist").click();
-    cy.contains("a", "Manual checks").should("exist");
+    cy.contains("a", "Checklist").should("exist");
   };
 
 const hasCloseIconTakesBackToTheManualChecksPageForUsersConfigurationManualChecks =
@@ -86,7 +86,7 @@ const hasCloseIconTakesBackToTheManualChecksPageForUsersConfigurationManualCheck
         cy.get('button[aria-label="Close"] svg').closest("button").click();
       });
 
-    cy.contains("a", "Manual checks").should("exist");
+    cy.contains("a", "Checklist").should("exist");
   };
 
 const hasEditManualChecksForUsersConfigurationManualChecks = () => {
@@ -103,7 +103,7 @@ const hasEditManualChecksForUsersConfigurationManualChecks = () => {
   cy.get("#text").clear().type(text);
   cy.saveFormClick("Save");
   cy.contains(text).should("exist");
-  cy.contains("a", "Manual checks").should("exist");
+  cy.contains("a", "Checklist").should("exist");
 };
 
 const hasEditCancelButtonTakesBackToTheManualChecksPageForUsersConfigurationManualChecks =
@@ -112,7 +112,7 @@ const hasEditCancelButtonTakesBackToTheManualChecksPageForUsersConfigurationManu
     cy.get('[data-cy="action-menu"]').eq(0).should("exist").click();
     cy.contains('li[role="menuitem"]', "Edit").should("exist").click();
     cy.contains("button", "Cancel").should("exist").click();
-    cy.contains("a", "Manual checks").should("exist");
+    cy.contains("a", "Checklist").should("exist");
   };
 
 const hasEditCloseIconTakesBackToTheManualChecksPageForUsersConfigurationManualChecks =
@@ -132,7 +132,7 @@ const hasEditCloseIconTakesBackToTheManualChecksPageForUsersConfigurationManualC
         cy.get('button[aria-label="Close"] svg').closest("button").click();
       });
 
-    cy.contains("a", "Manual checks").should("exist");
+    cy.contains("a", "Checklist").should("exist");
   };
 
 const hasUnCheckedOnOrganisationConfigurationManualChecks = () => {
@@ -183,7 +183,7 @@ const hasAddManualChecksForOrganisationConfigurationManualChecks = () => {
   cy.get("#text").type(text);
   cy.saveFormClick("Save");
   cy.contains(text).should("exist");
-  cy.contains("a", "Manual checks").should("exist");
+  cy.contains("a", "Checklist").should("exist");
 };
 
 const hasCancelButtonTakesBackToTheManualChecksPageForOrganisationConfigurationManualChecks =
@@ -194,7 +194,7 @@ const hasCancelButtonTakesBackToTheManualChecksPageForOrganisationConfigurationM
     });
     cy.contains("button", "Add manual check").should("exist").click();
     cy.contains("button", "Cancel").should("exist").click();
-    cy.contains("a", "Manual checks").should("exist");
+    cy.contains("a", "Checklist").should("exist");
   };
 
 const hasCloseIconTakesBackToTheManualChecksPageForOrganisationConfigurationManualChecks =
@@ -213,7 +213,7 @@ const hasCloseIconTakesBackToTheManualChecksPageForOrganisationConfigurationManu
         cy.get('button[aria-label="Close"] svg').closest("button").click();
       });
 
-    cy.contains("a", "Manual checks").should("exist");
+    cy.contains("a", "Checklist").should("exist");
   };
 
 const hasEditManualChecksForOrganisationConfigurationManualChecks = () => {
@@ -234,7 +234,7 @@ const hasEditManualChecksForOrganisationConfigurationManualChecks = () => {
   cy.get("#text").clear().type(text);
   cy.saveFormClick("Save");
   cy.contains(text).should("exist");
-  cy.contains("a", "Manual checks").should("exist");
+  cy.contains("a", "Checklist").should("exist");
 };
 
 const hasEditCancelButtonTakesBackToTheManualChecksPageForOrganisationConfigurationManualChecks =
@@ -246,7 +246,7 @@ const hasEditCancelButtonTakesBackToTheManualChecksPageForOrganisationConfigurat
     cy.get('[data-cy="action-menu"]').eq(4).should("exist").click();
     cy.contains('li[role="menuitem"]', "Edit").should("exist").click();
     cy.contains("button", "Cancel").should("exist").click();
-    cy.contains("a", "Manual checks").should("exist");
+    cy.contains("a", "Checklist").should("exist");
   };
 
 const hasEditCloseIconTakesBackToTheManualChecksPageForOrganisationConfigurationManualChecks =
@@ -266,7 +266,7 @@ const hasEditCloseIconTakesBackToTheManualChecksPageForOrganisationConfiguration
         cy.get('button[aria-label="Close"] svg').closest("button").click();
       });
 
-    cy.contains("a", "Manual checks").should("exist");
+    cy.contains("a", "Checklist").should("exist");
   };
 
 const hasAddManualChecksForUsersConfigurationManualChecks = () => {
@@ -286,7 +286,7 @@ const hasAddManualChecksForUsersConfigurationManualChecks = () => {
   cy.saveFormClick("Save");
 
   cy.contains(text).should("exist");
-  cy.contains("a", "Manual checks").should("exist");
+  cy.contains("a", "Checklist").should("exist");
 };
 
 export {
