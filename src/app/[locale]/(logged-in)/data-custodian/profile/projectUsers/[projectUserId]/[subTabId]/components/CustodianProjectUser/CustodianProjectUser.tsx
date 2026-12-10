@@ -132,7 +132,8 @@ function CustodianProjectUser({
             <PageColumnDetails
               size={{ lg: 4 }}
               sticky
-              stickyLabel={t("validationPanelLabel")}>
+              stickyLabel={t("validationPanelLabel")}
+              preserveScroll>
               <StatusPanel variant={ActionValidationVariants.ProjectUser} />
               <ActionValidationPanel
                 variant={ActionValidationVariants.ProjectUser}

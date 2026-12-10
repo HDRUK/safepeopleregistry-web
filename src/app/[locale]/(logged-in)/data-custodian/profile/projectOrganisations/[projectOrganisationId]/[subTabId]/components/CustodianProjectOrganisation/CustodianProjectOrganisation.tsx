@@ -120,7 +120,8 @@ function CustodianProjectOrganisation({
             <PageColumnDetails
               size={{ lg: 4 }}
               sticky
-              stickyLabel={t("validationPanelLabel")}>
+              stickyLabel={t("validationPanelLabel")}
+              preserveScroll>
               <StatusList
                 organisationStatus={state?.state.slug || Status.NONE}
               />
