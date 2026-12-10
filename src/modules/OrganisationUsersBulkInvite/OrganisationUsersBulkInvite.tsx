@@ -24,7 +24,7 @@ export default function OrganisationUsersBulkInvite({
     <Box sx={{ display: "flex", gap: 2, flexDirection: "row" }}>
       <div>
         <Button
-          variant="outlined"
+          variant="contained"
           aria-label="modal-button"
           onClick={() => setOpen(true)}>
           {t("inviteNewUserButton")}

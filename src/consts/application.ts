@@ -72,6 +72,8 @@ enum Status {
   SRO_CLAIMED = "sro_claimed",
   SRO_INVITED = "sro_invited",
   SRO_NONE = "sro_none",
+  TEAM_MEMBER_INVITED = "team_member_invited",
+  TEAM_MEMBER_CREATED = "team_member_created",
 }
 
 // Mirrors the API's OrganisationSroStatus: an Organisation's sro_status, and its filter values.

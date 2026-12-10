@@ -45,10 +45,12 @@ interface Routes {
   profileCustodianOrganisationsDataSecurityCompliance: RouteConfig;
   profileCustodianOrganisationsAutomatedFlags: RouteConfig;
   profileCustodianConfiguration: RouteConfig;
+  profileCustodianDataAccessRequests: RouteConfig;
   profileCustodianConfigurationWebhooks: RouteConfig;
   profileCustodianConfigurationIntegrations: RouteConfig;
   profileCustodianConfigurationRules: RouteConfig;
   profileCustodianConfigurationValidationChecks: RouteConfig;
+  profileCustodianConfigurationUserDeclarations: RouteConfig;
   profileCustodianKeycards: RouteConfig;
   profileCustodianUsers: RouteConfig;
   profileCustodianUsersProjects: RouteConfig;
@@ -57,12 +59,14 @@ interface Routes {
   profileCustodianUsersCustodianOrgInfo: RouteConfig;
   profileCustodianUsersIdentity: RouteConfig;
   profileCustodianUsersAffiliations: RouteConfig;
+  profileCustodianUsersUserDeclarations: RouteConfig;
   permissionsOrganisationCustodian: RouteConfig;
   permissionsResearcherCustodian: RouteConfig;
   profileOrganisationHome: RouteConfig;
   profileResearcher: RouteConfig;
   profileResearcherCompletion: RouteConfig;
   profileResearcherTraining: RouteConfig;
+  profileResearcherUserDeclarations: RouteConfig;
   profileResearcherExperience: RouteConfig;
   profileResearcherIdentity: RouteConfig;
   profileResearcherDigitalIdentifiers: RouteConfig;

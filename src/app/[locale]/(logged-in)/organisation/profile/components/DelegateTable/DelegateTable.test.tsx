@@ -1,10 +1,18 @@
 import deleteOrganisationDelegate from "@/app/actions/organisations/deleteOrganisationDelegate";
+import { PendingInvite } from "@/consts/application";
 import { UserGroup } from "@/consts/user";
 import { mockedOrganisation } from "@/mocks/data/organisation";
 import { mockedUser } from "@/mocks/data/user";
 import { UsersResponse } from "@/services/users";
 import { ResponseJson } from "@/types/requests";
-import { fireEvent, render, screen, waitFor, within } from "@/utils/testUtils";
+import {
+  fireEvent,
+  render,
+  screen,
+  userEvent,
+  waitFor,
+  within,
+} from "@/utils/testUtils";
 import { UseQueryResult } from "@tanstack/react-query";
 import DelegateTable from "./DelegateTable";
 
@@ -33,9 +41,11 @@ const delegateB = organisationUser(11, false);
 const renderTable = ({
   me,
   hasClaimedSro,
+  delegates = [delegateA, delegateB],
 }: {
   me: typeof sro;
   hasClaimedSro: boolean;
+  delegates?: (typeof sro)[];
 }) => {
   const refetch = jest.fn();
 
@@ -53,7 +63,7 @@ const renderTable = ({
     <DelegateTable
       {...({
         refetch,
-        data: { data: [delegateA, delegateB] },
+        data: { data: delegates },
         isLoading: false,
         isError: false,
       } as unknown as UseQueryResult<ResponseJson<UsersResponse>, Error>)}
@@ -130,4 +140,34 @@ describe("<DelegateTable />", () => {
       expect(refetch).toHaveBeenCalled();
     });
   });
+
+  it.each([
+    [
+      PendingInvite.PENDING,
+      "Invited",
+      "Pending",
+      "An invite has been sent, but this person has not yet registered.",
+    ],
+    [
+      PendingInvite.COMPLETE,
+      "Created",
+      "Safe People Registry account created",
+      "This person has registered and verified their email address.",
+    ],
+  ])(
+    "shows the %s account status as %s, explained on hover",
+    async (inviteStatus, label, oldLabel, description) => {
+      renderTable({
+        me: sro,
+        hasClaimedSro: true,
+        delegates: [{ ...delegateA, invite_status: inviteStatus }],
+      });
+
+      expect(screen.queryByText(oldLabel)).not.toBeInTheDocument();
+
+      await userEvent.hover(screen.getByText(label));
+
+      expect(await screen.findByText(description)).toBeInTheDocument();
+    }
+  );
 });

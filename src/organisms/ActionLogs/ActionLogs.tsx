@@ -80,7 +80,7 @@ export default function ActionLogs({
       action: (
         <Button
           component={Link}
-          variant="outlined"
+          variant="contained"
           href={hydratedPath}
           sx={{ whiteSpace: "nowrap" }}>
           {t(`${name}.buttonText`)}

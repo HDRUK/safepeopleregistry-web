@@ -16,7 +16,7 @@ const AddNewValidationCheck = ({ title, onSubmit }: AddNewCheckProps) => {
 
   return (
     <>
-      <Button onClick={() => setOpenModal(true)} variant="outlined">
+      <Button onClick={() => setOpenModal(true)} variant="contained">
         {t("addUserValidationCheck")}
       </Button>
       <AddEditCheckboxItem

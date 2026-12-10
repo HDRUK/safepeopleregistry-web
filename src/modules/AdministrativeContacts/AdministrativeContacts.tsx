@@ -2,13 +2,19 @@ import { ColumnDef } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import Table, { TableProps } from "../../components/Table";
 import { CustodianUser } from "../../types/application";
+import { getTeamMemberAccountStatus } from "../../utils/application";
 import { renderUserNameCell } from "../../utils/cells";
 import { formatDisplayLongDate } from "../../utils/date";
 import { toCamelCase } from "../../utils/string";
 import ChipStatus from "@/components/ChipStatus";
+import { StatusCategory } from "@/consts/status";
 
-interface AdministrativeContactsProps extends TableProps<CustodianUser> {
+interface AdministrativeContactsProps extends Omit<
+  TableProps<CustodianUser>,
+  "columns"
+> {
   tKey?: string;
+  columns?: ColumnDef<CustodianUser>[];
   additionalColumns?: ColumnDef<CustodianUser>[];
 }
 
@@ -43,7 +49,10 @@ export default function AdministrativeContacts({
       accessorKey: "invite_status",
       header: t("accountStatus"),
       cell: info => (
-        <ChipStatus status={(info.getValue() as string)?.toLowerCase()} />
+        <ChipStatus
+          status={getTeamMemberAccountStatus(info.row.original.invite_status)}
+          statusCategory={StatusCategory.TEAM_MEMBER}
+        />
       ),
     },
     {

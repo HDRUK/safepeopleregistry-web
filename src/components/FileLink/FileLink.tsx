@@ -20,6 +20,7 @@ import Text from "../Text";
 
 export interface FileLinkProps extends FileUploadState {
   fileButtonText: ReactNode;
+  fileButtonVariant?: "outlined" | "contained";
   onFileChange: ChangeEventHandler<HTMLInputElement>;
   onDownload?: (e?: React.MouseEvent<HTMLButtonElement>) => void;
   accept?: string;
@@ -45,6 +46,7 @@ export default function FileLink({
   fileScanErrorText,
   fileScanningText,
   fileButtonText,
+  fileButtonVariant,
   fileMaxSizeText,
   fileMaxSizeErrorText,
   fileTypeErrorText,
@@ -96,7 +98,7 @@ export default function FileLink({
       <Grid size={{ xs: 10 }}>
         <LoadingButton
           color="primary"
-          variant="outlined"
+          variant={fileButtonVariant ?? "outlined"}
           data-testid="upload-file"
           onClick={handleFileSelectorOpen}
           startIcon={<UploadIcon />}

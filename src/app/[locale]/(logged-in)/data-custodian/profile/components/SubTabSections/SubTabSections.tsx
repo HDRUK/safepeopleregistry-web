@@ -37,7 +37,8 @@ export default function SubTabsSections({
 }: SubTabsSectionsProps) {
   const routes = useStore(store => store.getApplication().routes);
   const t = useTranslations(NAMESPACE_TRANSLATION_PROFILE);
-  const { isEnterpriseSamlSsoEnabled } = useFeatures();
+  const { isEnterpriseSamlSsoEnabled, isUserDeclarationsEnabled } =
+    useFeatures();
 
   const subTabs: SubTabsMap = {
     [PageTabs.CONFIGURATION]: [
@@ -51,6 +52,15 @@ export default function SubTabsSections({
         value: ConfigurationSubTabs.VALIDATION_CHECKS,
         href: routes.profileCustodianConfigurationValidationChecks.path,
       },
+      ...(isUserDeclarationsEnabled
+        ? [
+            {
+              label: t("configurationUserDeclarations"),
+              value: ConfigurationSubTabs.USER_DECLARATIONS,
+              href: routes.profileCustodianConfigurationUserDeclarations.path,
+            },
+          ]
+        : []),
       {
         label: t("configurationWebhooks"),
         value: ConfigurationSubTabs.WEBHOOKS,

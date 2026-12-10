@@ -15,6 +15,7 @@ import {
   isSroRequirementEnabled,
   isTestFeatureEnabled,
   isTestFeatureUserAdmin,
+  isUserDeclarationsEnabled,
 } from "@/flags";
 import BannerMessage from "@/modules/BannerMessage";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
@@ -59,6 +60,7 @@ export default async function RootLayout({
     isEnterpriseSamlSsoEnabled: (await isEnterpriseSamlSsoEnabled()) as boolean,
     isLinkedIdentitiesEnabled: (await isLinkedIdentitiesEnabled()) as boolean,
     isSroRequirementEnabled: (await isSroRequirementEnabled()) as boolean,
+    isUserDeclarationsEnabled: (await isUserDeclarationsEnabled()) as boolean,
   };
 
   // below boolean will grow as we get more banners.. i know this is a pointless const for now...

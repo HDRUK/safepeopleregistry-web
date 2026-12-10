@@ -1,7 +1,11 @@
 import { Organisation, ResearcherProject } from "@/types/application";
 import { GetSystemConfigResponse } from "@/services/system_config/types";
 import { STATUS_ORDER_MAP } from "@/consts/status";
-import { Status, VALIDATION_SCHEMA_KEY } from "../consts/application";
+import {
+  PendingInvite,
+  Status,
+  VALIDATION_SCHEMA_KEY,
+} from "../consts/application";
 import { escapeAndParse } from "./json";
 
 function canUseIdvt(country: string | undefined) {
@@ -70,6 +74,7 @@ const getColorForStatus = (status?: Status): string => {
       Status.ORGANISATION_ACCOUNT_CREATED,
       Status.SRO_APPROVED,
       Status.SRO_CLAIMED,
+      Status.TEAM_MEMBER_CREATED,
     ].includes(status!)
   )
     return "success";
@@ -103,6 +108,7 @@ const getColorForStatus = (status?: Status): string => {
       Status.SPONSORSHIP_PENDING,
       Status.ORGANISATION_PLACEHOLDER,
       Status.SRO_NONE,
+      Status.TEAM_MEMBER_INVITED,
     ].includes(status!)
   )
     return "warning";
@@ -120,6 +126,19 @@ const getColorForStatus = (status?: Status): string => {
 
   return "neutral";
 };
+
+const TEAM_MEMBER_ACCOUNT_STATUSES: Record<PendingInvite, Status> = {
+  [PendingInvite.PENDING]: Status.TEAM_MEMBER_INVITED,
+  [PendingInvite.COMPLETE]: Status.TEAM_MEMBER_CREATED,
+};
+
+function getTeamMemberAccountStatus(
+  inviteStatus: string | null | undefined
+): Status | undefined {
+  if (!inviteStatus) return undefined;
+
+  return TEAM_MEMBER_ACCOUNT_STATUSES[inviteStatus as PendingInvite];
+}
 
 function getStatus(slug: string) {
   switch (slug) {
@@ -266,5 +285,6 @@ export {
   isSponsorshipStatusApproved,
   parseSystemConfig,
   getColorForStatus,
+  getTeamMemberAccountStatus,
   sortStatusArray,
 };

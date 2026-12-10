@@ -8,6 +8,7 @@ import { useMemo } from "react";
 import { useFeatures } from "../../components/FeatureProvider";
 import { StoreState, useStore } from "../../data/store";
 import useColumns from "../../hooks/useColumns";
+import useIsCustodianViewOnly from "../../hooks/useIsCustodianViewOnly";
 import PageSection from "../../modules/PageSection";
 import ProjectsFilters from "../../modules/ProjectsFilters";
 import ProjectsTable from "../../modules/ProjectsTable";
@@ -60,6 +61,7 @@ export default function Projects({
   const store = useStore();
   const entity = variantConfig[variant]?.getEntity(store);
   const defaultEntityId = entityId || entity?.id;
+  const isViewOnly = useIsCustodianViewOnly();
 
   const {
     data: projectsData,
@@ -85,6 +87,24 @@ export default function Projects({
     queryKeyBase: ["getSponsoredProjects"],
     enabled: includeSponsorship,
   });
+
+  const searchedTitle = String(queryParams["title[]"] ?? "").trim();
+  const isFiltered = !!queryParams.filter || !!queryParams.active;
+
+  const getNoResultsMessage = () => {
+    if (searchedTitle && isFiltered) {
+      return t("noSearchAndFilterResultsProjects", { search: searchedTitle });
+    }
+    if (searchedTitle) {
+      return t("noSearchResultsProjects", { search: searchedTitle });
+    }
+    if (isFiltered) return t("noFilterResultsProjects");
+    if (variant === EntityType.CUSTODIAN && !isViewOnly) {
+      return t("noProjectsCustodian");
+    }
+
+    return t("noProjects");
+  };
 
   const extraColumns: ColumnDef<ResearcherProject>[] = useMemo(
     () => [
@@ -178,6 +198,7 @@ export default function Projects({
         )}
         <ProjectsTable
           total={total}
+          noResultsMessage={getNoResultsMessage()}
           last_page={last_page}
           setPage={setPage}
           data={projectsData}

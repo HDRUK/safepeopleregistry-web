@@ -37,3 +37,8 @@ export const isSroRequirementEnabled = flag({
   key: "SroRequirementEnabled",
   adapter,
 });
+
+export const isUserDeclarationsEnabled = flag({
+  key: "UserDeclarationsEnabled",
+  adapter,
+});

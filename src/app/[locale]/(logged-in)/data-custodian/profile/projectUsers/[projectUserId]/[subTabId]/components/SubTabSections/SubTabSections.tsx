@@ -1,5 +1,6 @@
 "use client";
 
+import { useFeatures } from "@/components/FeatureProvider";
 import { useStore } from "@/data/store";
 import SubTabs from "@/modules/SubTabs";
 import { Option } from "@/types/common";
@@ -24,6 +25,7 @@ export default function SubTabsSections({
 }: SubTabsSectionsProps) {
   const routes = useStore(store => store.getApplication().routes);
   const t = useTranslations(NAMESPACE_TRANSLATION_PROFILE);
+  const { isUserDeclarationsEnabled } = useFeatures();
 
   const subTabs = [
     {
@@ -70,6 +72,20 @@ export default function SubTabsSections({
         }
       ),
     },
+    ...(isUserDeclarationsEnabled
+      ? [
+          {
+            label: t("userDeclarations"),
+            value: UserSubTabs.USER_DECLARATIONS,
+            href: injectParamsIntoPath(
+              routes.profileCustodianUsersUserDeclarations.path,
+              {
+                projectUserId,
+              }
+            ),
+          },
+        ]
+      : []),
     {
       label: t("history"),
       value: UserSubTabs.HISTORY,
@@ -79,5 +95,5 @@ export default function SubTabsSections({
     },
   ];
 
-  return <SubTabs current={subTabId} tabs={subTabs} />;
+  return <SubTabs current={subTabId} tabs={subTabs} preserveScroll />;
 }

@@ -120,6 +120,8 @@
       "email_failed": "Failed",
       "registered": "Safe People Registry account created",
       "invited": "Invited",
+      "team_member_invited": "Invited",
+      "team_member_created": "Created",
       "sponsorship_pending": "Pending",
       "sponsorship_rejected": "Declined",
       "sponsorship_approved": "Confirmed",
@@ -255,6 +257,10 @@
         "sponsorship_approved": "Sponsoring Organisation has confirmed the sponsorship.",
         "sponsorship_rejected": "Sponsoring Organisation has declined the sponsorship.",
         "invited": "Sponsoring Organisation has been invited but has not yet registered on the system."
+      },
+      "teamMember": {
+        "team_member_invited": "An invite has been sent, but this person has not yet registered.",
+        "team_member_created": "This person has registered and verified their email address."
       }
     },
     "sponsorshipStatus": "Sponsorship",
@@ -343,13 +349,16 @@
       "projects": "Projects",
       "affiliations": "Affiliations",
       "custodianOrgInfo": "Automated Flags",
-      "backToUsers": "Back to users"
+      "backToUsers": "Back to users",
+      "validationPanelLabel": "Validation status and manual checks",
+      "userDeclarations": "User declarations"
     },
     "Project": {
       "backToProjects": "Back to projects"
     },
     "Organisation": {
-      "backToOrganisations": "Back to organisations"
+      "backToOrganisations": "Back to organisations",
+      "validationPanelLabel": "Validation status and manual checks"
     },
     "Integrations": {
       "okButton": "OK",
@@ -519,8 +528,14 @@
       "sso": {
         "infoTitle": "Guidance",
         "info": "Request a SAML single sign-on connection so your staff can sign in with your own Identity Provider (Okta, Azure AD, ADFS, etc). Submit your metadata URL or XML plus the email domain(s) it should apply to - a Registry admin reviews and approves every request before it goes live."
+      },
+      "user-declarations": {
+        "infoTitle": "Guidance",
+        "info": "Set the User declaration that Users must sign before they work on your projects.\n\nChoose an embedded declaration to have Users sign online by typing their name, or upload a PDF for Users to print, sign, scan and upload.\n\nChanging the declaration text or PDF creates a new version. Signatures on earlier versions stay valid until they expire.\n\nAdd the manual check to show whether a User has signed your declaration, and that it is still in date, in your validation checklist."
       }
-    }
+    },
+    "dataAccessRequests": "Data access requests",
+    "configurationUserDeclarations": "User declarations"
   },
   "OrganisationStats": {
     "affiliatedUsers": "Affiliated Users",
@@ -1392,7 +1407,8 @@
     "Projects": {
       "heading": "Projects",
       "description": "Here you can find all projects that you’ve been added to by a Data Custodian. You can also see the Project status and your own Validation status, as recorded by the Data Custodian. Your Projects register is visible to all Data Custodians working with you in the Safe People Registry."
-    }
+    },
+    "userDeclarations": "User declarations"
   },
   "FeaturesList": {
     "enable": "Enable",
@@ -1552,7 +1568,7 @@
       "digiIdent": "Digital identifier",
       "name": "Name",
       "linkedIdentitiesTitle": "Linked identities",
-      "linkedIdentitiesSubtitle": "Sign-in providers we've verified you control. Each connection is an OAuth handshake — the provider tells us who you are; you never type an email to \"match\" an account.",
+      "linkedIdentitiesContent": "Link trusted accounts to strengthen your profile and give yourself more ways to sign in.\n\n<bold>ORCID, GitHub and LinkedIn</bold>\nHelp Data Custodians verify your identity and professional background.\n\n<bold>Google and Life Science RI</bold>\nWhilst not enhancing your profile, you can still link these as sign-in options.",
       "linkedIdentitiesPrimaryLabel": "Registry account",
       "linkedIdentitiesPrimaryBadge": "Primary",
       "linkedIdentitiesLinkedBadge": "Linked",
@@ -1735,7 +1751,19 @@
     "supportDeveloperResources": "Developer Resources",
     "supportGetInvolved": "Get involved",
     "supportAskTeam": "Ask the team (new tab)",
-    "supportContactUs": "Contact us"
+    "supportContactUs": "Contact us",
+    "accountTypeSroTooltip": "Senior Responsible Officer",
+    "accountType": {
+      "super-admin": "Super-admin",
+      "user": "User",
+      "organisation": "Organisation",
+      "organisation-sro": "Organisation: SRO",
+      "organisation-delegate": "Organisation: Delegate",
+      "custodian": "Custodian",
+      "custodian-admin": "Custodian: Admin",
+      "custodian-approver": "Custodian: Approver",
+      "custodian-view-only": "Custodian: View only"
+    }
   },
   "NoOrganisation": {
     "title": "Your account is no longer linked to an organisation",
@@ -1984,7 +2012,11 @@
       "removeUserFromProject": "Remove from project",
       "addNewMemberButton": "Add a new member",
       "requestAddNewMemberButton": "Request member is affiliated",
-      "noResultsMessageProject": "It looks like there are no users associated with this project. You can add a new member by clicking the button above.",
+      "noResultsMessageProject": "It looks like there are no users associated with this project.",
+      "addNewMemberHint": "You can add a new member by clicking the \"Add a new member\" button above.",
+      "noSearchResultsMessageProject": "No users matching \"{search}\" are on this project.",
+      "noSearchAndFilterResultsMessageProject": "No users matching \"{search}\" were found with the selected filters. Try clearing the filters to search everyone on this project.",
+      "noFilterResultsMessageProject": "No users on this project match the selected filters. Try changing or clearing the filters.",
       "noResultsMessage": "It looks like there are no users for any projects. Navigate to a project and under 'Safe People' where you have the ability to add a user to a project.",
       "errorMessage": "Couldn't get the users for this project. Please try again or <contactLink>contact support</contactLink> if the problem persists.",
       "organisationStatus": "Organisation status"
@@ -2048,6 +2080,11 @@
     "validationStatus": "Validation status",
     "errorResultsProjects": "Unable to get a list of projects. Please try again or contact us on <contact></contact>",
     "noResultsProjects": "No projects found for the current search terms.",
+    "noSearchResultsProjects": "No projects matching \"{search}\" were found. Check the spelling or try a different project name.",
+    "noSearchAndFilterResultsProjects": "No projects matching \"{search}\" were found with the selected filters. Try clearing the filters to search all projects.",
+    "noFilterResultsProjects": "No projects match the selected filters. Try changing or clearing the filters.",
+    "noProjectsCustodian": "It looks like there are no projects yet. You can add a project by clicking the \"Add new project\" button above.",
+    "noProjects": "It looks like there are no projects to show yet.",
     "SafeData": {
       "noProjectDetails": "Data does not exist for this section yet",
       "datasets": "Linked datasets",
@@ -2883,5 +2920,133 @@
     "emailTitle": "Email us",
     "emailDescription": "Finally, you can always email us at <emailLink>enquiries@safepeopleregistry.org</emailLink> if you have thoughts not covered by the above!",
     "emailButton": "Email us"
+  },
+  "DataAccessRequest": {
+    "button": "Data Access Request",
+    "title": "Data access request",
+    "close": "Return to Safe People Registry",
+    "error": "The data access request couldn't be opened. Please try again later.",
+    "listTitle": "Requests for this project",
+    "listIntro": "Your data access requests for this project, including withdrawn and decided ones. Open one to continue it or see where it's got to.",
+    "start": "Start a new request",
+    "startError": "The new request couldn't be started. Please try again later."
+  },
+  "CustodianDataAccessRequests": {
+    "title": "Data access requests",
+    "intro": "Requests from researchers for data you hold. Open one to review it, message the applicant, or make a decision.",
+    "settings": "DAM settings",
+    "settingsError": "The settings couldn't be opened. Please try again later.",
+    "loading": "Loading data access requests",
+    "error": "Data access requests couldn't be shown. Please try again later.",
+    "unavailable": "Data access requests are not available yet."
+  },
+  "UserDeclarations": {
+    "pageTitle": "Sign user declarations",
+    "heading": "Documents you need to sign",
+    "intro": "The following documents require you and your Organisation to digitally sign them before you can get access for the projects specified. If there’s a Custodian you know you will work with in future, then you can also add them here and pre-sign the agreement to speed things up.",
+    "addButton": "Add User Declaration",
+    "columnCustodian": "Custodian",
+    "columnProjects": "Project(s)",
+    "columnSignature": "Your signature",
+    "columnActions": "Actions",
+    "statusSigned": "Signed {date}",
+    "statusNeedsSignature": "Needs signature",
+    "statusExpired": "Expired {date}",
+    "viewAction": "View user declaration for {custodian}",
+    "signAction": "Sign user declaration for {custodian}",
+    "noProjects": "No projects yet (pre-signed)",
+    "noResults": "You have no user declarations to sign yet.",
+    "getError": "There was a problem loading your user declarations. Please try again."
+  },
+  "UserDeclarationSignModal": {
+    "embeddedTitle": "Read and sign the user declaration",
+    "pdfTitle": "Read and upload signed user declaration",
+    "dataCustodian": "Data Custodian:",
+    "projects": "Project(s):",
+    "noProjects": "No projects yet (pre-signed)",
+    "downloadDocument": "Download this document",
+    "downloadDeclaration": "Download the User declaration",
+    "declarationAriaLabel": "User declaration text",
+    "signatureHeading": "Signature",
+    "embeddedInstructions": "To digitally sign this document you must type your name below.",
+    "nameLabel": "Type your name",
+    "confirmSignature": "Confirm signature",
+    "nameRequired": "Type your full name to sign this declaration.",
+    "nameMismatch": "The name you typed does not match the name on your profile. Type your full name to sign this declaration.",
+    "pdfInstructions": "You’ll need to print, scan and re-upload this document with your signature",
+    "uploadButton": "Upload your signed document",
+    "uploaded": "Uploaded {date}",
+    "signedOn": "Signed {date}",
+    "expiresOn": "This user declaration expires on {date}",
+    "expiredOn": "This user declaration expired on {date}",
+    "noExpiry": "This user declaration does not expire",
+    "downloadSigned": "Download your signed copy",
+    "close": "Close",
+    "signSuccess": "User declaration signed",
+    "signError": "There was a problem signing this user declaration. Please try again.",
+    "downloadError": "There was a problem downloading this document. Please try again.",
+    "loadError": "There was a problem loading this user declaration. Please try again.",
+    "okButton": "OK"
+  },
+  "AddUserDeclarationModal": {
+    "title": "Add User Declaration",
+    "description": "The following Data Custodians have a user declaration form. If the Data Custodian you want is not on the list, they do not currently require User Declarations or support it through this platform.",
+    "custodianLabel": "Data Custodian",
+    "custodianPlaceholder": "Select Data Custodian",
+    "custodianRequired": "Select a Data Custodian to continue.",
+    "noneAvailable": "There are no other Data Custodians with a user declaration.",
+    "submit": "Sign User Declaration",
+    "cancel": "Cancel"
+  },
+  "CustodianDeclarationConfig": {
+    "heading": "User declarations",
+    "typeLabel": "Type",
+    "typeEmbedded": "Embedded with digital signature",
+    "typePdf": "PDF signature (requires user to download and scan)",
+    "bodyLabel": "User declaration",
+    "bodyHelp": "Copy and paste your User declaration in the box above",
+    "bodyRequired": "Enter your User declaration before saving",
+    "pdfLabel": "User Declaration",
+    "uploadButton": "Upload declaration",
+    "lastUploaded": "Last uploaded: {date}",
+    "pdfRequired": "Upload a PDF declaration before saving",
+    "validityLabel": "Length of validity before requiring user to sign again",
+    "validityIndefinite": "Indefinite (no expiry)",
+    "validity6": "6 months",
+    "validity12": "1 year",
+    "validity24": "2 years",
+    "validity36": "3 years",
+    "manualCheckLabel": "Add manual check to ensure this is part of your user validation",
+    "save": "Save",
+    "saveSuccess": "User declaration settings saved",
+    "saveError": "There was a problem saving your user declaration settings. Please try again.",
+    "loadError": "There was a problem loading your user declaration settings. Please try again.",
+    "downloadError": "There was a problem downloading this document. Please try again.",
+    "okButton": "OK",
+    "readOnly": "Only a Custodian administrator can change these settings."
+  },
+  "CustodianUserDeclaration": {
+    "notConfigured": "You have not set up a User declaration yet.",
+    "notSigned": "The user has not yet signed the User declaration",
+    "expired": "The user’s User declaration expired on {date}. They need to sign it again.",
+    "signed": "Signed {date}",
+    "expires": "Expires {date}",
+    "noExpiry": "Does not expire",
+    "downloadSigned": "Download the signed User declaration",
+    "declarationAriaLabel": "Signed User declaration text",
+    "sealInvalid": "This signature record failed its integrity check. It may have been changed after the user signed it, so do not rely on it.",
+    "loadError": "There was a problem loading this user’s User declaration. Please try again.",
+    "downloadError": "There was a problem downloading this document. Please try again.",
+    "okButton": "OK"
+  },
+  "UserDeclarationCheckStatus": {
+    "question": "Has the User signed your User declaration and is it still in date?",
+    "chipSigned": "Signed",
+    "chipNotSigned": "Not signed",
+    "chipExpired": "Expired",
+    "signedLine": "Signed {signed} · expires {expires}",
+    "signedNoExpiryLine": "Signed {signed} · no expiry",
+    "expiredLine": "Signed {signed} · expired {expires}",
+    "notSignedLine": "Not signed"
   }
 }

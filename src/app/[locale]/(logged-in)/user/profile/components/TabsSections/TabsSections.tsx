@@ -8,6 +8,7 @@ import { Link } from "@/i18n/routing";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
 import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 import FingerprintOutlinedIcon from "@mui/icons-material/FingerprintOutlined";
+import DrawOutlinedIcon from "@mui/icons-material/DrawOutlined";
 import BusinessCenterOutlinedIcon from "@mui/icons-material/BusinessCenterOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
@@ -29,7 +30,8 @@ export default function TabsSections({ tabId }: TabsSectionsProps) {
     user: store.getUser(),
   }));
   const t = useTranslations(NAMESPACE_TRANSLATION_PROFILE);
-  const { isLinkedIdentitiesEnabled } = useFeatures();
+  const { isLinkedIdentitiesEnabled, isUserDeclarationsEnabled } =
+    useFeatures();
 
   const { incompleteAffiliations, unverifiedAffiliations } =
     useIncompleteAffiliations(user?.registry_id);
@@ -111,6 +113,16 @@ export default function TabsSections({ tabId }: TabsSectionsProps) {
           value={PageTabs.TRAINING}
           iconPosition="start"
         />
+        {isUserDeclarationsEnabled && (
+          <Tab
+            icon={<DrawOutlinedIcon />}
+            label={t("userDeclarations")}
+            href={routes.profileResearcherUserDeclarations.path}
+            component={Link}
+            value={PageTabs.USER_DECLARATIONS}
+            iconPosition="start"
+          />
+        )}
         <Tab
           icon={<AssignmentOutlinedIcon />}
           label={t("projects")}

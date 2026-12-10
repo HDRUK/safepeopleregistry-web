@@ -246,6 +246,26 @@ export default function ProjectUsers({
     />
   );
 
+  const searchedName = String(queryParams["name[]"] ?? "").trim();
+  const isFilteredByStatus = !!queryParams.filter;
+
+  const addMemberHint = readOnly ? "" : ` ${t("addNewMemberHint")}`;
+
+  const getNoResultsMessage = () => {
+    if (!projectId) return t("noResultsMessage");
+    if (searchedName && isFilteredByStatus) {
+      return t("noSearchAndFilterResultsMessageProject", {
+        search: searchedName,
+      });
+    }
+    if (searchedName) {
+      return `${t("noSearchResultsMessageProject", { search: searchedName })}${addMemberHint}`;
+    }
+    if (isFilteredByStatus) return t("noFilterResultsMessageProject");
+
+    return `${t("noResultsMessageProject")}${addMemberHint}`;
+  };
+
   const statusFilters = useMemo(
     () => sortStatusArray(states.concat(PROJECT_USER_FILTER_STATES)),
     [states]
@@ -306,9 +326,7 @@ export default function ProjectUsers({
       <PageSection>
         <Results
           total={total}
-          noResultsMessage={
-            projectId ? t("noResultsMessageProject") : t("noResultsMessage")
-          }
+          noResultsMessage={getNoResultsMessage()}
           errorMessage={<ErrorMessage t={t} tKey="errorMessage" />}
           queryState={queryState}>
           {/* note this is using paginated data */}

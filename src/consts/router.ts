@@ -89,6 +89,10 @@ const ROUTES: Routes = {
     path: "/data-custodian/profile/configuration",
     permissions: [UserGroup.CUSTODIANS],
   },
+  profileCustodianDataAccessRequests: {
+    path: "/data-custodian/profile/data-access-requests",
+    permissions: [UserGroup.CUSTODIANS],
+  },
   profileCustodianConfigurationWebhooks: {
     path: "/data-custodian/profile/configuration/webhooks",
     permissions: [UserGroup.CUSTODIANS],
@@ -107,6 +111,10 @@ const ROUTES: Routes = {
   },
   profileCustodianConfigurationValidationChecks: {
     path: "/data-custodian/profile/configuration/validation-checks",
+    permissions: [UserGroup.CUSTODIANS],
+  },
+  profileCustodianConfigurationUserDeclarations: {
+    path: "/data-custodian/profile/configuration/user-declarations",
     permissions: [UserGroup.CUSTODIANS],
   },
   profileCustodianUsers: {
@@ -165,6 +173,10 @@ const ROUTES: Routes = {
     path: "/data-custodian/profile/projectUsers/{projectUserId}/affiliations",
     permissions: [UserGroup.CUSTODIANS],
   },
+  profileCustodianUsersUserDeclarations: {
+    path: "/data-custodian/profile/projectUsers/{projectUserId}/user_declarations",
+    permissions: [UserGroup.CUSTODIANS],
+  },
   permissionsResearcherCustodian: {
     path: "/data-custodian/permissions/user",
     permissions: [UserGroup.CUSTODIANS],
@@ -195,6 +207,10 @@ const ROUTES: Routes = {
   },
   profileResearcherTraining: {
     path: "/user/profile/training",
+    permissions: [UserGroup.USERS],
+  },
+  profileResearcherUserDeclarations: {
+    path: "/user/profile/user-declarations",
     permissions: [UserGroup.USERS],
   },
   profileResearcherAffiliations: {
