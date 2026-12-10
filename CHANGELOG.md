@@ -1,3 +1,20 @@
+## [1.46.0](https://github.com/HDRUK/safepeopleregistry-web/compare/v1.45.0...v1.46.0) (2026-12-10)
+
+### ✨ Features
+
+* **REGISTRY-2304:** Add Blank states for Safe People pages (#1012) ([bdae82d](https://github.com/HDRUK/safepeopleregistry-web/commit/bdae82d81cc2686db01cc9f5bbea9ac607f30760))
+* **REGISTRY-2740:** User declarations (#1015) ([a203c65](https://github.com/HDRUK/safepeopleregistry-web/commit/a203c6557d5566b67bc59e195d10f85f618064eb))
+* **REGISTRY-3080:** Make the validation checklist scroll for Custodians (#1011) ([3bb02ce](https://github.com/HDRUK/safepeopleregistry-web/commit/3bb02ce5bacec7f012b5f6e677f1b5e13d64bb4d))
+* **REGISTRY-3087:** Update chip in top left corner to reflect the user type (#998) ([f65b96d](https://github.com/HDRUK/safepeopleregistry-web/commit/f65b96d1c18d07e16e823656cd2d3cbfcb7e8edb))
+* **REGISTRY-3088:** Update primary actions to dark pink, background to light pink - Additional Implementation (#1004) ([dd3f36e](https://github.com/HDRUK/safepeopleregistry-web/commit/dd3f36e80574467e23e6537eee9186571456f28d))
+* **REGISTRY-3088:** Update primary actions to dark pink, background to light pink (#1002) ([5eaf53c](https://github.com/HDRUK/safepeopleregistry-web/commit/5eaf53c8cb648c0ca1975b2dd54277ce5697e231))
+* **REGISTRY-9999:** Implementation of standalone DAM for internal testing (#1013) ([3c621a9](https://github.com/HDRUK/safepeopleregistry-web/commit/3c621a9052cbf1b264192a5b919c9e2558ec1eac))
+
+### 🐛 Bug Fixes
+
+* **REGISTRY-2860:** Custodian-Admin/Approver - improve status of account (#1014) ([8cc6ce9](https://github.com/HDRUK/safepeopleregistry-web/commit/8cc6ce9fada5c6375441d13fcf992429bfaa8e6f))
+* **REGISTRY-3092:** Copy change on digital identifiers tab (researcher) (#1003) ([4ed88c5](https://github.com/HDRUK/safepeopleregistry-web/commit/4ed88c573f2e9d7a473609873d471f8569400e4d))
+
 ## [1.45.0](https://github.com/HDRUK/safepeopleregistry-web/compare/v1.44.0...v1.45.0) (2026-11-25)
 
 ### ✨ Features
