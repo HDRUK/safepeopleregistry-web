@@ -3,10 +3,13 @@ import { mockedCustodianUser } from "@/mocks/data/custodian";
 import { render, screen, userEvent } from "@/utils/testUtils";
 import AdministrativeContacts from "./AdministrativeContacts";
 
-const renderTable = (inviteStatus: PendingInvite) =>
+const renderTable = (
+  inviteStatus: PendingInvite,
+  dates?: { created_at: string; status_changed_at: string }
+) =>
   render(
     <AdministrativeContacts
-      data={[mockedCustodianUser({ invite_status: inviteStatus })]}
+      data={[mockedCustodianUser({ invite_status: inviteStatus, ...dates })]}
     />
   );
 
@@ -36,4 +39,17 @@ describe("<AdministrativeContacts />", () => {
       expect(await screen.findByText(description)).toBeInTheDocument();
     }
   );
+
+  it("shows when the status last changed, not when the member was added", () => {
+    renderTable(PendingInvite.COMPLETE, {
+      created_at: "2025-01-03T10:00:00.000Z",
+      status_changed_at: "2025-06-12T10:00:00.000Z",
+    });
+
+    expect(
+      screen.getByRole("columnheader", { name: "Status changed" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("12 Jun 2025")).toBeInTheDocument();
+    expect(screen.queryByText("3 Jan 2025")).not.toBeInTheDocument();
+  });
 });
