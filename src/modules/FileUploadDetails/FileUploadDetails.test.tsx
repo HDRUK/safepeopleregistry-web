@@ -8,7 +8,6 @@ import {
   render,
   screen,
 } from "../../utils/testUtils";
-import { capitaliseFirstLetter } from "../../utils/string";
 import FileUploadDetails, { FileUploadDetailsProps } from "./FileUploadDetails";
 
 const mockOnFileChange = jest.fn();
@@ -36,8 +35,8 @@ const renderFileUploadDetails = (props?: Partial<FileUploadDetailsProps>) => {
     />
   );
 };
-// const formatFileType = (fileType: FileType) =>
-//   fileType === FileType.CERTIFICATION ? "Certification" : "CV";
+const formatFileType = (fileType: FileType) =>
+  fileType === FileType.CERTIFICATION ? "Certification" : "CV";
 describe("<FileUploadDetails />", () => {
   beforeEach(() => {
     jest.resetAllMocks();
@@ -69,9 +68,7 @@ describe("<FileUploadDetails />", () => {
 
     await act(() => {
       fireEvent.change(
-        screen.getByLabelText(
-          `${capitaliseFirstLetter(fileType.toLowerCase())} file input`
-        )
+        screen.getByLabelText(`${formatFileType(fileType)} file input`)
       );
     });
 
@@ -111,7 +108,7 @@ describe("<FileUploadDetails />", () => {
       await userEvent.hover(scanErrorIcon);
       expect(
         await screen.findByText(
-          `Your ${capitaliseFirstLetter(fileType.toLowerCase())} file may have a virus`
+          `Your ${formatFileType(fileType)} file may have a virus`
         )
       ).toBeInTheDocument();
     }
@@ -129,7 +126,7 @@ describe("<FileUploadDetails />", () => {
     await userEvent.hover(scanGoodIcon);
     expect(
       await screen.findByText(
-        `${capitaliseFirstLetter(fileType.toLowerCase())} was successfully scanned`
+        `${formatFileType(fileType)} was successfully scanned`
       )
     ).toBeInTheDocument();
   });
