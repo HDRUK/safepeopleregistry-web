@@ -85,7 +85,6 @@ export default function Experience() {
   const { downloadFile } = useFileDownload(latestCV?.id);
 
   const handleDownload = useCallback(async () => {
-    // refetch() resolves with { error } rather than throwing on failure.
     const { data, isError } = await downloadFile();
 
     if (isError || !data) {
