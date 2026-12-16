@@ -85,9 +85,23 @@ export default function Experience() {
   const { downloadFile } = useFileDownload(latestCV?.id);
 
   const handleDownload = useCallback(async () => {
-    const { data } = await downloadFile();
-    if (data) downloadBlob(data.blob, data.fileName);
-  }, [downloadFile]);
+    // refetch() resolves with { error } rather than throwing on failure.
+    const { data, isError } = await downloadFile();
+
+    if (isError || !data) {
+      showAlert({
+        severity: "error",
+        text: <ErrorMessage t={tProfile} tKey="cvDownloadError" />,
+        confirmButtonText: tProfile("cvDownloadErrorButton"),
+        onConfirm: async () => {
+          hideAlert();
+        },
+      });
+      return;
+    }
+
+    downloadBlob(data.blob, data.fileName);
+  }, [downloadFile, showAlert, hideAlert, tProfile]);
 
   const updateUser = useMutation(putUserQuery(user?.id));
 

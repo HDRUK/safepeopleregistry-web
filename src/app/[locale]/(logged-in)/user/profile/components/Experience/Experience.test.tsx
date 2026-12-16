@@ -59,4 +59,17 @@ describe("<Experience /> CV download", () => {
       expect(mockedDownloadBlob).toHaveBeenCalledWith(blob, "my_cv.pdf");
     });
   });
+
+  it("tells the user when their CV could not be downloaded", async () => {
+    mockedDownloadFile.mockRejectedValue(new Error("Failed to download file"));
+
+    renderWithFiles([mockedFile({ id: 42, type: FileType.CV })]);
+
+    fireEvent.click(screen.getByTestId("download-file"));
+
+    expect(
+      await screen.findByText(/An error occurred while downloading your CV/)
+    ).toBeInTheDocument();
+    expect(mockedDownloadBlob).not.toHaveBeenCalled();
+  });
 });
