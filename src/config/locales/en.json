@@ -1223,15 +1223,15 @@
     "sendButton": "Send"
   },
   "Cv": {
-    "fileUpload": "Upload Cv",
+    "fileUpload": "Upload CV",
     "fileMaxSize": "{size} Max size",
-    "fileButtonUpload": "Upload Cv",
-    "fileInputLabel": "Cv file input",
-    "fileMaxSizeError": "Your Cv must be under {size}",
-    "fileScanning": "Scanning Cv...",
-    "fileScanOk": "Cv was successfully scanned",
-    "fileScanError": "Your Cv file may have a virus",
-    "fileNamePlaceholder": "No Cv uploaded"
+    "fileButtonUpload": "Upload CV",
+    "fileInputLabel": "CV file input",
+    "fileMaxSizeError": "Your CV must be under {size}",
+    "fileScanning": "Scanning CV...",
+    "fileScanOk": "CV was successfully scanned",
+    "fileScanError": "Your CV file may have a virus",
+    "fileNamePlaceholder": "No CV uploaded"
   },
   "Certification": {
     "fileUpload": "Select File",
