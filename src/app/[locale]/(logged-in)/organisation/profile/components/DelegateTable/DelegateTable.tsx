@@ -99,8 +99,8 @@ const DelegateTable = ({
       cell: info => renderAccountStatus(info.row.original.invite_status),
     },
     {
-      accessorKey: "created_at",
-      header: "Invited On",
+      accessorKey: "status_changed_at",
+      header: "Status changed",
       cell: info => formatShortDate(info.getValue() as string),
     },
     {

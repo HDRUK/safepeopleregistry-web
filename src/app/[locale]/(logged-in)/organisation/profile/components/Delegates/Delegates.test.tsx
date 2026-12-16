@@ -30,14 +30,14 @@ const mockDelegates = [
     first_name: "John",
     last_name: "Doe",
     email: "john@example.com",
-    created_at: "2023-01-01T00:00:00Z",
+    status_changed_at: "2023-01-01T00:00:00Z",
   }),
   mockedUser({
     is_delegate: 1,
     first_name: "Jane",
     last_name: "Smith",
     email: "jane@example.com",
-    created_at: "2023-02-01T00:00:00Z",
+    status_changed_at: "2023-02-01T00:00:00Z",
   }),
 ];
 

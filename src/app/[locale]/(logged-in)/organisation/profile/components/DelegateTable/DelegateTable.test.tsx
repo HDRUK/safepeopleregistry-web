@@ -170,4 +170,25 @@ describe("<DelegateTable />", () => {
       expect(await screen.findByText(description)).toBeInTheDocument();
     }
   );
+
+  it("shows when the status last changed, not when the member was added", () => {
+    renderTable({
+      me: sro,
+      hasClaimedSro: true,
+      delegates: [
+        {
+          ...delegateA,
+          invite_status: PendingInvite.COMPLETE,
+          created_at: "2025-01-03T10:00:00.000Z",
+          status_changed_at: "2025-06-12T10:00:00.000Z",
+        },
+      ],
+    });
+
+    expect(
+      screen.getByRole("columnheader", { name: "Status changed" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("12 Jun 2025")).toBeInTheDocument();
+    expect(screen.queryByText("3 Jan 2025")).not.toBeInTheDocument();
+  });
 });

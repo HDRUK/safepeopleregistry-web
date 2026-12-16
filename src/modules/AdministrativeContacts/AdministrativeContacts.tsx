@@ -56,8 +56,8 @@ export default function AdministrativeContacts({
       ),
     },
     {
-      accessorKey: "created_at",
-      header: t("createdAt"),
+      accessorKey: "status_changed_at",
+      header: t("statusChanged"),
       cell: info => formatDisplayLongDate(info.getValue() as string),
       minSize: 160,
     },
