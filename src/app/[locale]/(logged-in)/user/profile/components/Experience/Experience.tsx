@@ -16,6 +16,7 @@ import { VALIDATION_ORC_ID } from "@/consts/form";
 import { ROUTES } from "@/consts/router";
 import { useAlertModal } from "@/context/AlertModalProvider/AlertModalProvider";
 import { useStore } from "@/data/store";
+import useFileDownload from "@/hooks/useFileDownload";
 import useFileUpload from "@/hooks/useFileUpload";
 import useUserFileUpload from "@/hooks/useUserFileUpload";
 import { mockedUserExperienceGuidanceProps } from "@/mocks/data/cms";
@@ -29,7 +30,7 @@ import {
 } from "@/modules";
 import FileUploadDetails from "@/modules/FileUploadDetails/FileUploadDetails";
 import { putUserQuery } from "@/services/users";
-import { getAcceptAttribute, getFileHref, getLatestCV } from "@/utils/file";
+import { downloadBlob, getAcceptAttribute, getLatestCV } from "@/utils/file";
 import { Grid, TextField, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -80,6 +81,26 @@ export default function Experience() {
     },
     []
   );
+
+  const { downloadFile } = useFileDownload(latestCV?.id);
+
+  const handleDownload = useCallback(async () => {
+    const { data, isError } = await downloadFile();
+
+    if (isError || !data) {
+      showAlert({
+        severity: "error",
+        text: <ErrorMessage t={tProfile} tKey="cvDownloadError" />,
+        confirmButtonText: tProfile("cvDownloadErrorButton"),
+        onConfirm: async () => {
+          hideAlert();
+        },
+      });
+      return;
+    }
+
+    downloadBlob(data.blob, data.fileName);
+  }, [downloadFile, showAlert, hideAlert, tProfile]);
 
   const updateUser = useMutation(putUserQuery(user?.id));
 
@@ -185,7 +206,7 @@ export default function Experience() {
                       <Grid size={{ xs: 12 }}>
                         <FileUploadDetails
                           fileButtonText={tProfile("cvUpload")}
-                          fileHref={getFileHref(latestCV?.name)}
+                          onDownload={latestCV ? handleDownload : undefined}
                           fileType={FileType.CV}
                           fileNameText={file?.name || tProfile("noCvUploaded")}
                           accept={getAcceptAttribute(

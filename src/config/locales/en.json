@@ -1223,15 +1223,15 @@
     "sendButton": "Send"
   },
   "Cv": {
-    "fileUpload": "Upload Cv",
+    "fileUpload": "Upload CV",
     "fileMaxSize": "{size} Max size",
-    "fileButtonUpload": "Upload Cv",
-    "fileInputLabel": "Cv file input",
-    "fileMaxSizeError": "Your Cv must be under {size}",
-    "fileScanning": "Scanning Cv...",
-    "fileScanOk": "Cv was successfully scanned",
-    "fileScanError": "Your Cv file may have a virus",
-    "fileNamePlaceholder": "No Cv uploaded"
+    "fileButtonUpload": "Upload CV",
+    "fileInputLabel": "CV file input",
+    "fileMaxSizeError": "Your CV must be under {size}",
+    "fileScanning": "Scanning CV...",
+    "fileScanOk": "CV was successfully scanned",
+    "fileScanError": "Your CV file may have a virus",
+    "fileNamePlaceholder": "No CV uploaded"
   },
   "Certification": {
     "fileUpload": "Select File",
@@ -1333,6 +1333,8 @@
     "pending": "Pending",
     "verified": "Verified",
     "cvUploadFailed": "There was a problem uploading your CV. Please check the file size and try again or alternativley contact us at <contactLink></contactLink>",
+    "cvDownloadError": "An error occurred while downloading your CV. Please try again or <contactLink>contact support</contactLink> if the problem persists.",
+    "cvDownloadErrorButton": "Try Again",
     "certificationUploadFailed": "There was a problem uploading your certification. Please check the file size and try again or alternativley contact us at <contactLink></contactLink>",
     "bulkInviteUploadError": "There was a problem uploading your bulk invites. Please try again or alternativley contact us at <contactLink></contactLink>",
     "uploadCvButtonText": "Upload CV",
