@@ -5,10 +5,12 @@ const DEFAULT_YOUTUBE_VIDEO_ID = "kYLO_7gtBRo?si=sfXW1gOBlgS-5Str";
 
 interface YoutubeVideoProps {
   videoId?: string;
+  title?: string;
 }
 
 export default function YoutubeVideo({
   videoId = DEFAULT_YOUTUBE_VIDEO_ID,
+  title = "YouTube video player",
 }: YoutubeVideoProps) {
   return (
     <Box
@@ -22,7 +24,7 @@ export default function YoutubeVideo({
       }}>
       <iframe
         src={`https://www.youtube.com/embed/${videoId}`}
-        title="YouTube video player"
+        title={title}
         style={{
           width: "100%",
           height: "100%",
