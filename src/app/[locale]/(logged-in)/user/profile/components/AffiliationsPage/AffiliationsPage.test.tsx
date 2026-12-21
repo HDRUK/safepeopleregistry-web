@@ -11,6 +11,7 @@ import { OrganisationConflictError } from "@/utils/organisationConflictError";
 import { mockedAffiliation } from "@/mocks/data/user";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { mockPagedResults } from "jest.utils";
+import { mockUseSearchParams } from "jest.setup";
 import AffiliationsPage from "./AffiliationsPage";
 
 jest.mock("@tanstack/react-query", () => ({
@@ -290,6 +291,52 @@ describe("<AffiliationsPage />", () => {
       expect(
         await screen.findAllByText(/1 other affiliation also needs this/)
       ).toHaveLength(2);
+    });
+
+    describe("when linked to an affiliation from the home page", () => {
+      const linkTo = (id: number) => {
+        mockUseSearchParams.get.mockImplementation((name: string) =>
+          name === "completeAffiliation" ? String(id) : null
+        );
+        mockUseSearchParams.has.mockImplementation(
+          (name: string) => name === "completeAffiliation"
+        );
+      };
+
+      afterEach(() => {
+        mockUseSearchParams.get.mockReset();
+        mockUseSearchParams.has.mockImplementation(() => false);
+      });
+
+      it("opens the linked affiliation's form", async () => {
+        const incomplete = infoRequiredAffiliation("Incomplete Organisation");
+        mockAffiliations([mockedAffiliation(), incomplete]);
+        linkTo(incomplete.id);
+
+        renderTest();
+
+        expect(await screen.findByText("Edit Affiliation")).toBeInTheDocument();
+      });
+
+      it("does not open a form for an affiliation that is already complete", async () => {
+        const complete = mockedAffiliation();
+        mockAffiliations([complete]);
+        linkTo(complete.id);
+
+        renderTest();
+
+        await screen.findByRole("table");
+
+        expect(screen.queryByText("Edit Affiliation")).not.toBeInTheDocument();
+      });
+
+      it("removes the link from the address bar", () => {
+        renderTest();
+
+        expect(mockUseRemoveSearchParam).toHaveBeenCalledWith(
+          "completeAffiliation"
+        );
+      });
     });
 
     it("warns when the incomplete affiliation is not on the table's current page", async () => {

@@ -47,6 +47,8 @@ enum AffiliationEndDateSource {
 // How far ahead of an affiliation's end date its user is warned.
 const AFFILIATION_END_WARNING_DAYS = 30;
 
+const COMPLETE_AFFILIATION_PARAM = "completeAffiliation";
+
 // Mirrors the API's App\Enums\OrganisationRole.
 enum OrganisationRole {
   SRO = "SRO",
@@ -63,4 +65,5 @@ export {
   AffiliationRelationship,
   AffiliationEndDateSource,
   AFFILIATION_END_WARNING_DAYS,
+  COMPLETE_AFFILIATION_PARAM,
 };
