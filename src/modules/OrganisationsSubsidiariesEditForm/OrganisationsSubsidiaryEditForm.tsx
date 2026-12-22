@@ -39,7 +39,7 @@ export default function OrganisationsSubsidiaryEditForm({
   const schema = useMemo(
     () =>
       yup.object().shape({
-        name: yup.string().required(t("subsidiaryNameRequired")),
+        name: yup.string().required(t("nameRequired")),
         address: yup.object().shape({
           postcode: yup.string().required(t("postcodeRequiredInvalid")),
           address_1: yup.string().required(t("address1RequiredInvalid")),
