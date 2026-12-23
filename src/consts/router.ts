@@ -321,6 +321,10 @@ const ROUTES: Routes = {
     path: "/organisation/profile/projects",
     permissions: [UserGroup.ORGANISATIONS],
   },
+  profileOrganisationProjectsSponsored: {
+    path: "/organisation/profile/projects/sponsored",
+    permissions: [UserGroup.ORGANISATIONS],
+  },
   profileOrganisationProjectsSafeProject: {
     path: "/organisation/profile/projects/{id}/safe-project",
     permissions: [UserGroup.ORGANISATIONS],

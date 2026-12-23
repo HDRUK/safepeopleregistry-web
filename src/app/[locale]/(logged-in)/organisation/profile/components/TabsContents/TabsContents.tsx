@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectsListTabs } from "@/consts/projects";
 import { useStore } from "@/data/store";
 import { notFound } from "next/navigation";
 import useOrganisationStore from "@/queries/useOrganisationStore";
@@ -9,9 +10,13 @@ import Home from "../Home";
 
 interface TabsContentsProps {
   tabId: string;
+  projectsListTab?: ProjectsListTabs;
 }
 
-export default function TabsContents({ tabId }: TabsContentsProps) {
+export default function TabsContents({
+  tabId,
+  projectsListTab,
+}: TabsContentsProps) {
   const user = useStore(state => state.getUser());
   const { organisation } = useOrganisationStore();
 
@@ -20,7 +25,7 @@ export default function TabsContents({ tabId }: TabsContentsProps) {
   return (
     <>
       {tabId === PageTabs.HOME && <Home />}
-      {tabId === PageTabs.PROJECTS && <Projects />}
+      {tabId === PageTabs.PROJECTS && <Projects currentTab={projectsListTab} />}
     </>
   );
 }

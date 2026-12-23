@@ -96,6 +96,7 @@ interface Routes {
   profileOrganisationUsersProjects: RouteConfig;
   profileOrganisationUsersAffiliations: RouteConfig;
   profileOrganisationProjects: RouteConfig;
+  profileOrganisationProjectsSponsored: RouteConfig;
   profileOrganisationProjectsSafeProject: RouteConfig;
   profileOrganisationProjectsSafeData: RouteConfig;
   profileOrganisationProjectsSafePeople: RouteConfig;
