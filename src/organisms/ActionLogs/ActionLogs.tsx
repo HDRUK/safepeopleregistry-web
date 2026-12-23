@@ -8,6 +8,7 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
+import { ComponentProps } from "react";
 import { Box } from "@mui/system";
 import { injectParamsIntoPath } from "@/utils/application";
 import { DEFAULT_STALE_TIME } from "@/consts/requests";
@@ -25,12 +26,17 @@ interface ActionLogProps {
   variant: ActionLogEntity;
   panelProps: Omit<ActionsPanelProps, "children">;
   hiddenActions?: string[];
+  reopenedActions?: Record<
+    string,
+    ComponentProps<typeof ActionsPanelItem> & { description: string }
+  >;
 }
 
 export default function ActionLogs({
   variant,
   panelProps,
   hiddenActions = ["add_users_completed"],
+  reopenedActions = {},
 }: ActionLogProps) {
   const t = useTranslations(NAMESPACE_TRANSLATION_PROFILE);
   const { routes } = useStore(state => ({
@@ -58,15 +64,23 @@ export default function ActionLogs({
       action => !hiddenActions.includes(action.action)
     ) || [];
 
+  const isReopened = (action: string) => Object.hasOwn(reopenedActions, action);
+
   const completedActions =
-    allActions.filter(action => !!action.completed_at) || [];
+    allActions.filter(
+      action => !!action.completed_at && !isReopened(action.action)
+    ) || [];
 
   const inCompletedActions =
-    allActions.filter(action => !action.completed_at) || [];
+    allActions.filter(
+      action => !action.completed_at || isReopened(action.action)
+    ) || [];
 
   const actions: Record<string, ActionConfig> = generateActions(routes);
 
   const hydratedInCompletedActions = inCompletedActions?.map(({ action }) => {
+    if (isReopened(action)) return reopenedActions[action];
+
     const { icon, path } = actions[action as keyof typeof actions] ?? {};
     const { id } = allActions.find(a => a.action === action) || {};
 

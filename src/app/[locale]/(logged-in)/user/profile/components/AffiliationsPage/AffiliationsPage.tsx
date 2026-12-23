@@ -7,6 +7,7 @@ import { Message, MessageTitle } from "@/components/Message";
 import ProfileNavigationFooter from "@/components/ProfileNavigationFooter";
 import { Status } from "@/consts/application";
 import { HeadingLevel } from "@/consts/header";
+import { COMPLETE_AFFILIATION_PARAM } from "@/consts/user";
 import { useAlertModal } from "@/context/AlertModalProvider/AlertModalProvider";
 import { useStore } from "@/data/store";
 import AffiliationEndDateModal from "@/organisms/AffiliationEndDateModal";
@@ -50,8 +51,8 @@ import { Button, CircularProgress, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { CellContext } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import AffiliationsForm from "../AffiliationsForm";
 
 const NAMESPACE_TRANSLATION_PROFILE = "Profile";
@@ -71,6 +72,12 @@ export default function AffiliationsPage({
   const router = useRouter();
   const { showAlert, hideAlert } = useAlertModal();
   useRemoveSearchParam("verify");
+  useRemoveSearchParam(COMPLETE_AFFILIATION_PARAM);
+
+  const searchParams = useSearchParams();
+  const linkedAffiliationId = useRef(
+    Number(searchParams.get(COMPLETE_AFFILIATION_PARAM))
+  );
 
   const [open, setOpen] = useState(false);
   const [selectedAffiliation, setSelectedAffiliation] = useState<
@@ -103,6 +110,17 @@ export default function AffiliationsPage({
     unverifiedAffiliations,
     refetch: refetchIncompleteAffiliations,
   } = useIncompleteAffiliations(user?.registry_id);
+
+  useEffect(() => {
+    const linkedAffiliation = incompleteAffiliations.find(
+      ({ id }) => id === linkedAffiliationId.current
+    );
+    if (!linkedAffiliation) return;
+
+    linkedAffiliationId.current = 0;
+    setSelectedAffiliation(linkedAffiliation);
+    setOpen(true);
+  }, [incompleteAffiliations]);
 
   const { mutateAsync: deleteAffiliation, ...restDeleteState } = useMutation(
     deleteAffiliationQuery()

@@ -10,6 +10,7 @@ import ActionLogs from "@/organisms/ActionLogs";
 import SoursdCard from "@/components/SoursdCard";
 import { mockedUserHomeIntro } from "@/mocks/data/cms";
 import { getName } from "@/utils/application";
+import useCompleteAffiliationAction from "./useCompleteAffiliationAction";
 
 const NAMESPACE_TRANSLATION_PROFILE = "Profile";
 
@@ -19,6 +20,7 @@ export default function Home() {
     routes: state.getApplication().routes,
     user: state.getUser(),
   }));
+  const reopenedActions = useCompleteAffiliationAction();
 
   return (
     <PageBodyContainer heading={tProfile("homeTitle")}>
@@ -30,6 +32,7 @@ export default function Home() {
               heading: "Welcome to Safe People Registry",
               description: mockedUserHomeIntro,
             }}
+            reopenedActions={reopenedActions}
           />
         </PageColumnBody>
         <PageColumnDetails size={{ lg: 4 }}>
