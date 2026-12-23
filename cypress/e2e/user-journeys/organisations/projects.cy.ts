@@ -44,6 +44,8 @@ describe("Projects organisation journey", () => {
   });
 
   it("Confirms sponsorship", () => {
+    cy.clickSubTab("Sponsored Projects");
+
     cy.getResultsCellByValue(dataProject.title).within(() => {
       cy.contains("a", dataProject.title).click();
     });
@@ -54,6 +56,8 @@ describe("Projects organisation journey", () => {
   });
 
   it("Declines sponsorship", () => {
+    cy.clickSubTab("Sponsored Projects");
+
     cy.getResultsCellByValue(dataProject.title).within(() => {
       cy.contains("a", dataProject.title).click();
     });

@@ -1,7 +1,7 @@
 "use client";
 
+import { ProjectsListTabs } from "@/consts/projects";
 import { usePagedSponsoredProjectsQuery } from "@/services/organisations";
-import { Typography } from "@mui/material";
 import { ColumnDef } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
@@ -12,6 +12,7 @@ import useIsCustodianViewOnly from "../../hooks/useIsCustodianViewOnly";
 import PageSection from "../../modules/PageSection";
 import ProjectsFilters from "../../modules/ProjectsFilters";
 import ProjectsTable from "../../modules/ProjectsTable";
+import SubTabs from "../../modules/SubTabs";
 import useEntityProjectsQuery from "../../services/projects/useEntityProjectsQuery";
 import { EntityType } from "../../types/api";
 import {
@@ -44,12 +45,14 @@ interface ProjectsProps {
   variant: EntityType;
   entityId?: number;
   includeSponsorship?: boolean;
+  currentTab?: ProjectsListTabs;
 }
 
 export default function Projects({
   variant,
   entityId,
   includeSponsorship,
+  currentTab = ProjectsListTabs.PROJECTS,
 }: ProjectsProps) {
   const t = useTranslations(NAMESPACE_TRANSLATIONS_PROJECTS);
   const routes = useStore(state => state.getApplication().routes);
@@ -63,6 +66,21 @@ export default function Projects({
   const defaultEntityId = entityId || entity?.id;
   const isViewOnly = useIsCustodianViewOnly();
 
+  const showSponsorship = !!includeSponsorship && !!isSponsorship;
+  const isSponsoredTab =
+    showSponsorship && currentTab === ProjectsListTabs.SPONSORED;
+
+  const projectsQuery = useEntityProjectsQuery(defaultEntityId, {
+    variant,
+    queryKeyBase: ["getProjects"],
+    enabled: !!defaultEntityId && !isSponsoredTab,
+  });
+
+  const sponsorshipQuery = usePagedSponsoredProjectsQuery(defaultEntityId, {
+    queryKeyBase: ["getSponsoredProjects"],
+    enabled: !!defaultEntityId && isSponsoredTab,
+  });
+
   const {
     data: projectsData,
     last_page,
@@ -74,19 +92,7 @@ export default function Projects({
     handleFieldToggle,
     queryParams,
     ...queryState
-  } = useEntityProjectsQuery(defaultEntityId, {
-    variant,
-    queryKeyBase: ["getProjects"],
-    enabled: !!defaultEntityId,
-  });
-
-  const showSponsorship =
-    variant === EntityType.ORGANISATION && includeSponsorship;
-
-  const sponsorshipQuery = usePagedSponsoredProjectsQuery(defaultEntityId, {
-    queryKeyBase: ["getSponsoredProjects"],
-    enabled: includeSponsorship,
-  });
+  } = isSponsoredTab ? sponsorshipQuery : projectsQuery;
 
   const searchedTitle = String(queryParams["title[]"] ?? "").trim();
   const isFiltered = !!queryParams.filter || !!queryParams.active;
@@ -137,65 +143,39 @@ export default function Projects({
       <PageSection>
         <ProjectsFilters
           queryParams={queryParams}
-          updateQueryParams={newParams => {
-            updateQueryParams(newParams);
-            if (showSponsorship) sponsorshipQuery.updateQueryParams(newParams);
-          }}
-          resetQueryParams={overideParams => {
-            resetQueryParams(overideParams);
-            if (showSponsorship)
-              sponsorshipQuery.resetQueryParams(overideParams);
-          }}
-          handleSortToggle={(field, direction) => {
-            handleSortToggle(field, direction);
-            if (showSponsorship)
-              sponsorshipQuery.handleSortToggle(field, direction);
-          }}
-          handleFieldToggle={(field, options, isMultiple) => {
-            handleFieldToggle(field, options, isMultiple);
-            if (showSponsorship)
-              sponsorshipQuery.handleFieldToggle(field, options, isMultiple);
-          }}
+          updateQueryParams={updateQueryParams}
+          resetQueryParams={resetQueryParams}
+          handleSortToggle={handleSortToggle}
+          handleFieldToggle={handleFieldToggle}
         />
       </PageSection>
-      {showSponsorship && isSponsorship && (
-        <PageSection data-cy="projects-sponsorship">
-          <Typography variant="h6" component="h2" mb={2}>
-            {t("sponsoredProjectsTitle")}
-          </Typography>
-          <ProjectsTable
-            total={sponsorshipQuery.total}
-            last_page={sponsorshipQuery.last_page}
-            setPage={sponsorshipQuery.setPage}
-            data={sponsorshipQuery.data}
-            queryState={sponsorshipQuery}
-            isPaginated
-            extraColumns={extraColumns}
-            t={t}
-            variant={variant}
-            includeColumns={[
-              "title",
-              "laySummary",
-              "startDate",
-              "endDate",
-              "users",
-              "status",
-              "sponsorshipStatus",
-              "validationStatus",
-            ]}
-            paginationProps={{
-              "aria-label": "Sponsored projects table pagination",
-            }}
-            entity={entity as Organisation}
-          />
-        </PageSection>
+      {showSponsorship && (
+        <SubTabs
+          current={currentTab}
+          tabs={[
+            {
+              label: t("projects"),
+              value: ProjectsListTabs.PROJECTS,
+              href: routes.profileOrganisationProjects.path,
+            },
+            {
+              label: t("sponsoredProjectsTitle"),
+              value: ProjectsListTabs.SPONSORED,
+              href: routes.profileOrganisationProjectsSponsored.path,
+            },
+          ]}
+        />
       )}
-      <PageSection data-cy="projects">
-        {showSponsorship && isSponsorship && (
-          <Typography variant="h6" component="h2" mb={2}>
-            {t("ownProjectsTitle")}
-          </Typography>
-        )}
+      <PageSection
+        data-cy={isSponsoredTab ? "projects-sponsorship" : "projects"}
+        description={
+          showSponsorship &&
+          t(
+            isSponsoredTab
+              ? "sponsoredProjectsDescription"
+              : "ownProjectsDescription"
+          )
+        }>
         <ProjectsTable
           total={total}
           noResultsMessage={getNoResultsMessage()}
@@ -214,10 +194,15 @@ export default function Projects({
             "endDate",
             "users",
             "status",
-            "organisationStatus",
+            isSponsoredTab ? "sponsorshipStatus" : "organisationStatus",
             "validationStatus",
           ]}
-          paginationProps={{ "aria-label": "Projects table pagination" }}
+          paginationProps={{
+            "aria-label": isSponsoredTab
+              ? "Sponsored projects table pagination"
+              : "Projects table pagination",
+          }}
+          entity={entity}
         />
       </PageSection>
     </>

@@ -353,6 +353,8 @@ const hasProject = (project: ResearcherProject) => {
 };
 
 const hasSponsoredProject = (project: ResearcherProject) => {
+  cy.clickSubTab("Sponsored Projects");
+
   cy.get(dataCy("projects-sponsorship")).within(() => {
     hasProject(project);
   });

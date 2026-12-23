@@ -77,7 +77,7 @@ const nextConfig = withNextIntl({
         destination: `/:locale/organisation/profile/user-administration/employees-and-students/:id/identity`,
       },
       {
-        source: "/:locale/organisation/profile/projects/:id",
+        source: "/:locale/organisation/profile/projects/:id(\\d+)",
         destination: `/:locale/organisation/profile/projects/:id/safe-project`,
       },
     ];
