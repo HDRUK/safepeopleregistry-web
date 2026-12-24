@@ -80,6 +80,7 @@ export default function SendInviteOrganisation({
         }
       }
       onCancel={actions?.onCancel}
+      emailDescription={t("inviteOrganisationEmailDescription")}
       t={tForm}
     />
   );

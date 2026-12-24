@@ -17,6 +17,7 @@ export type InviteOrganisationFormProps = WithTranslations<{
   onCancel: () => void;
   queryState: MutationState;
   defaultValues?: Partial<InviteOrganisationFormValues>;
+  emailDescription?: string;
 }>;
 
 export default function InviteOrganisationForm({
@@ -24,6 +25,7 @@ export default function InviteOrganisationForm({
   onCancel,
   queryState,
   defaultValues,
+  emailDescription,
   t,
 }: InviteOrganisationFormProps) {
   const schema = useMemo(
@@ -69,7 +71,7 @@ export default function InviteOrganisationForm({
                 <FormControlWrapper
                   name="lead_applicant_email"
                   renderField={fieldProps => <TextField {...fieldProps} />}
-                  description={t("emailDescription")}
+                  description={emailDescription ?? t("emailDescription")}
                 />
               </Grid>
             </Grid>
