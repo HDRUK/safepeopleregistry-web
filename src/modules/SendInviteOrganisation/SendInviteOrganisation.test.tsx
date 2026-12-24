@@ -45,6 +45,17 @@ const renderSubmitted = async () => {
 };
 
 describe("<SendInviteOrganisation />", () => {
+  it("describes the email as the invitee's, not the admin's own", () => {
+    renderSendInviteOrganisation();
+
+    expect(
+      screen.getByText(
+        /The email address of the person who will register this Organisation/
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Your email address/i)).not.toBeInTheDocument();
+  });
+
   it("submits the invite", async () => {
     await renderSubmitted();
 
